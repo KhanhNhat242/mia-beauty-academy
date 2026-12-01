@@ -6,10 +6,10 @@ import Academy from '@/components/sections/Academy'
 import WhyUs from '@/components/sections/WhyUs'
 import Gallery from '@/components/sections/Gallery'
 import Booking from '@/components/sections/Booking'
-import Enroll from '@/components/sections/Enroll'
 import Contact from '@/components/sections/Contact'
 import Footer from '@/components/sections/Footer'
 import FloatingContact from '@/components/sections/FloatingContact'
+import RevealObserver from '@/components/RevealObserver'
 import { site } from '@/lib/site-config'
 
 /** JSON-LD chỉ chứa dữ liệu đã có nguồn (R6) — không có giờ mở cửa, giá */
@@ -49,11 +49,12 @@ export default function Home() {
         <WhyUs />
         <Gallery />
         <Booking />
-        <Enroll />
         <Contact />
       </main>
       <Footer />
       <FloatingContact />
+      {/* Cùng boundary với các section → chỉ gắn data-revealed sau khi trang đã hydrate */}
+      <RevealObserver />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   )

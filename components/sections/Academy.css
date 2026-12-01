@@ -1,0 +1,35 @@
+/* Đào tạo — khối giới thiệu chia đôi: thẻ chặng được nhấn (mặc định chặng 2 như ảnh mẫu, hover chặng nào thì nhấn chặng đó). */
+@layer components {
+  .mission-card {
+    background: var(--color-ivory);
+    box-shadow: 0 12px 32px -22px color-mix(in srgb, var(--color-espresso) 45%, transparent);
+    transition:
+      background-color 0.4s ease,
+      margin 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s ease;
+  }
+
+  .mission:not(:has(.mission-card:hover)) .mission-card:nth-child(2),
+  .mission-card:hover {
+    background: var(--color-olive-soft);
+    box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--color-espresso) 55%, transparent);
+  }
+
+  /* Desktop: thẻ thường thụt phải, thẻ được nhấn vươn dài ra mép phải */
+  @media (min-width: 1024px) {
+    .mission-card {
+      margin-right: 2.5rem;
+    }
+
+    .mission:not(:has(.mission-card:hover)) .mission-card:nth-child(2),
+    .mission-card:hover {
+      margin-right: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mission-card {
+      transition: none;
+    }
+  }
+}

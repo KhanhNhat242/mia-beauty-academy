@@ -16,7 +16,8 @@ export default function AntdProvider({ children }: { children: ReactNode }) {
           colorLink: '#7A5C48',
           colorText: '#3E3027',
           colorTextPlaceholder: 'rgba(62, 48, 39, 0.45)',
-          colorBorder: '#D9C8B4',
+          colorBorder: '#7A5C48',
+          colorSuccess: '#5F6B47',
           colorBgContainer: '#FFFDF9',
           colorError: '#A2462F',
           borderRadius: 12,
@@ -27,6 +28,7 @@ export default function AntdProvider({ children }: { children: ReactNode }) {
         components: {
           Form: { labelColor: '#3E3027', itemMarginBottom: 20, verticalLabelPadding: '0 0 6px' },
           Select: { optionSelectedBg: '#EEEFE3' },
+          Button: { primaryShadow: 'none', defaultShadow: 'none' },
           Radio: { buttonSolidCheckedBg: '#5F6B47', buttonSolidCheckedHoverBg: '#4E5839' },
           DatePicker: { cellActiveWithRangeBg: '#EEEFE3' },
         },

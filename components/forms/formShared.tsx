@@ -42,7 +42,7 @@ export function usePrefill(target: PrefillTarget, apply: (value: string) => void
 export function SuccessPanel({ message, onReset }: { message: string; onReset: () => void }) {
   return (
     <div role="status" aria-live="polite" className="fade-in flex min-h-[24rem] flex-col items-center justify-center text-center">
-      <span className="grid size-16 place-items-center rounded-full bg-olive-deep text-white shadow-[0_16px_32px_-14px_rgb(95_107_71/0.8)]">
+      <span className="grid size-16 place-items-center rounded-full bg-olive-deep text-white">
         <CheckIcon width={28} height={28} strokeWidth={2} />
       </span>
       <p className="mt-6 font-serif text-[1.75rem] leading-tight text-espresso">Gửi thành công!</p>

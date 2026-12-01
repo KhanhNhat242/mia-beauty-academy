@@ -1,0 +1,239 @@
+/* Lộ trình học — infographic đường cong. Màu chỉ dùng token @theme (REQUIREMENTS 9.2). */
+@layer components {
+  .journey {
+    /* --cur: chặng đang được trỏ (mặc định 1); --p: % đường đã chạy, lấy từ --p1..--p3 do component đặt */
+    --cur: 1;
+    --p: var(--p1);
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+    position: relative;
+  }
+
+  .journey:has(.journey__step:nth-child(2):hover) {
+    --cur: 2;
+    --p: var(--p2);
+  }
+
+  .journey:has(.journey__step:nth-child(3):hover) {
+    --cur: 3;
+    --p: var(--p3);
+  }
+
+  /* Chưa cuộn tới: đường trống, cuộn tới thì chạy đến chặng 1 */
+  :root[data-reveal-ready] .journey:not([data-revealed]) {
+    --cur: 0;
+    --p: 0;
+  }
+
+  .journey__step {
+    /* 1 = chặng đã tới, 0 = chưa */
+    --on: clamp(0, calc(var(--cur) - var(--k) + 1), 1);
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  /* ---------- Vòng tròn ---------- */
+  .journey__node {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    aspect-ratio: 1;
+  }
+
+  .journey__ring {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+    overflow: visible;
+  }
+
+  .journey__ring-bg,
+  .journey__ring-fill {
+    fill: var(--color-ivory);
+    stroke-width: 6;
+  }
+
+  .journey__ring-bg {
+    stroke: var(--color-olive-soft);
+  }
+
+  .journey__ring-fill {
+    fill: none;
+    stroke: var(--color-olive-deep);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--on) * 100);
+    transition: stroke-dashoffset 0.55s var(--ease) 0.35s;
+  }
+
+  .journey__icon {
+    position: relative;
+    width: 40%;
+    aspect-ratio: 1;
+    color: var(--color-olive-deep);
+  }
+
+  /* ---------- Chữ ---------- */
+  .journey__text {
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .journey__bar {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    margin-top: 0.375rem;
+    background: var(--color-olive-deep);
+    transform: scaleX(calc(0.3 + var(--on) * 0.7));
+    transform-origin: left center;
+    transition: transform 0.5s var(--ease) 0.35s;
+  }
+
+  /* ---------- Mobile: đường nối dọc giữa các chặng ---------- */
+  .journey__track {
+    display: none;
+  }
+
+  .journey__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .journey__step:not(:last-child)::before,
+  .journey__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(2rem - 1px);
+    top: 4rem;
+    bottom: -2rem;
+    width: 2px;
+  }
+
+  .journey__step:not(:last-child)::before {
+    background: radial-gradient(circle, var(--color-olive) 1px, transparent 1.5px) center top / 2px 8px repeat-y;
+  }
+
+  .journey__step:not(:last-child)::after {
+    background: var(--color-olive-deep);
+    transform: scaleY(clamp(0, calc(var(--cur) - var(--k)), 1));
+    transform-origin: top;
+    transition: transform 0.45s var(--ease);
+  }
+
+  /* ---------- Desktop: 3 cột trên đường cong ---------- */
+  @media (min-width: 640px) {
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+    }
+
+    /* Đường ray quyết định chiều cao hàng giữa (tỉ lệ 600 × 160) */
+    .journey__track {
+      display: block;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .journey__dots,
+    .journey__fill {
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .journey__dots {
+      stroke: var(--color-olive);
+      stroke-width: 2.5;
+      stroke-dasharray: 0 1.6;
+    }
+
+    .journey__fill {
+      stroke: var(--color-olive-deep);
+      stroke-width: 3;
+      stroke-dasharray: 100 100;
+      stroke-dashoffset: calc(100 - var(--p));
+      transition: stroke-dashoffset 0.8s var(--ease);
+    }
+
+    .journey__end {
+      fill: var(--color-olive);
+    }
+
+    .journey__steps {
+      grid-column: 1 / -1;
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+
+    .journey__step {
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-rows: subgrid;
+      gap: 0;
+      text-align: center;
+    }
+
+    .journey__step::before,
+    .journey__step::after {
+      content: none !important;
+    }
+
+    /* Vòng tròn = 38% cột, tâm cách mép đường ray 42/160 → lề 2% bề rộng cột */
+    .journey__node {
+      grid-row: 2;
+      justify-self: center;
+      align-self: end;
+      width: 38%;
+      margin-bottom: 2%;
+      transition: transform 0.4s var(--ease);
+    }
+
+    .journey__step[data-high] .journey__node {
+      align-self: start;
+      margin-top: 2%;
+      margin-bottom: 0;
+    }
+
+    .journey__step:hover .journey__node {
+      transform: scale(1.06);
+    }
+
+    .journey__text {
+      grid-row: 3;
+      padding: 1rem 0.5rem 0;
+    }
+
+    .journey__step[data-high] .journey__text {
+      grid-row: 1;
+      align-self: end;
+      padding: 0 0.5rem 1rem;
+    }
+
+    .journey__bar {
+      margin-inline: auto;
+      transform-origin: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey__ring-fill,
+    .journey__bar,
+    .journey__fill,
+    .journey__node,
+    .journey__step::after {
+      transition: none;
+    }
+  }
+}

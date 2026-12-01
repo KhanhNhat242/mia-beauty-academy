@@ -4,7 +4,6 @@ import './globals.css'
 import { AntdRegistry } from '@ant-design/nextjs-registry'
 import { Suspense } from 'react'
 import AntdProvider from '@/components/AntdProvider'
-import RevealObserver from '@/components/RevealObserver'
 import { site } from '@/lib/site-config'
 
 const beVietnam = Be_Vietnam_Pro({
@@ -17,7 +16,8 @@ const beVietnam = Be_Vietnam_Pro({
 const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600'],
+  // Variable font (trục wght 300–700) — cần cho hiệu ứng AnimatedText ở Hero
+  weight: 'variable',
   style: ['normal', 'italic'],
   display: 'swap',
 })
@@ -53,7 +53,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             <AntdProvider>{children}</AntdProvider>
           </AntdRegistry>
         </Suspense>
-        <RevealObserver />
       </body>
     </html>
   )

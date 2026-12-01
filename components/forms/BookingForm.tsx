@@ -45,7 +45,7 @@ export default function BookingForm({ successMessage }: { successMessage: string
         <Form.Item label="Họ và tên" name="name" rules={rules.name}>
           <Input autoComplete="name" placeholder="Nguyễn Thị Mai" maxLength={60} />
         </Form.Item>
-        <Form.Item label="Số điện thoại / Zalo" name="phone" rules={rules.phone}>
+        <Form.Item label="Số điện thoại / Zalo" name="phone" rules={rules.phone} validateTrigger="onBlur" hasFeedback>
           <Input autoComplete="tel" inputMode="tel" placeholder="0362 625 106" maxLength={16} />
         </Form.Item>
       </div>
@@ -81,7 +81,7 @@ export default function BookingForm({ successMessage }: { successMessage: string
       {error && <Alert type="error" title={error} showIcon className="mb-5" />}
 
       <div className="flex flex-col-reverse gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.8125rem] leading-relaxed text-espresso/60">{formNote}</p>
+        <p className="text-[0.8125rem] leading-relaxed text-espresso/75">{formNote}</p>
         <Button type="primary" htmlType="submit" size="large" shape="round" loading={loading} className="h-13 px-8 font-medium">
           Gửi yêu cầu đặt lịch
         </Button>

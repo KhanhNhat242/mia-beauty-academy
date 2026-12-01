@@ -41,6 +41,38 @@ export const FacebookIcon = (p: P) => (
   </svg>
 )
 
+/* Icon lộ trình học (Đào tạo) */
+export const SeedlingIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M12 20v-8" />
+    <path d="M12 12c0-3.5-2.5-6-7-6 0 3.8 2.6 6 7 6z" />
+    <path d="M12 14c0-3.3 2.2-5.5 6.5-5.5 0 3.5-2.4 5.5-6.5 5.5z" />
+    <path d="M8 20h8" />
+  </svg>
+)
+
+export const LashIcon = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M3 11c2.5 3.2 5.5 4.8 9 4.8s6.5-1.6 9-4.8" />
+    <path d="M6 13.6 4.6 16M9.3 15.3l-.8 2.7M12 15.8V18.6M14.7 15.3l.8 2.7M18 13.6l1.4 2.4" />
+  </svg>
+)
+
+export const GlobeIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" />
+  </svg>
+)
+
+export const TargetIcon = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.5" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.5" />
+  </svg>
+)
+
 export const ArrowRightIcon = (p: P) => (
   <svg {...base(p)}>
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -84,13 +116,6 @@ export const CheckIcon = (p: P) => (
   </svg>
 )
 
-export const SparkleIcon = (p: P) => (
-  <svg {...base(p)}>
-    <path d="M12 3.5l1.6 5.2 5.2 1.6-5.2 1.6L12 17.1l-1.6-5.2L5.2 10.3l5.2-1.6z" />
-    <path d="M18.5 16.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z" />
-  </svg>
-)
-
 export const InfoIcon = (p: P) => (
   <svg {...base(p)}>
     <circle cx="12" cy="12" r="8.5" />
@@ -116,13 +141,5 @@ export const ZaloIcon = (p: P) => (
     >
       Zalo
     </text>
-  </svg>
-)
-
-/** Hoạ tiết hàng mi — trang trí nhẹ (vẽ bằng SVG, không cần ảnh gen) */
-export const LashOrnament = (p: P) => (
-  <svg viewBox="0 0 160 60" fill="none" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" aria-hidden {...p}>
-    <path d="M10 20c30 26 110 26 140 0" />
-    <path d="M22 30l-6 12M36 36l-4 13M52 40l-2 14M68 42v14M84 42l1 14M100 40l3 14M116 36l5 13M130 30l7 12" />
   </svg>
 )

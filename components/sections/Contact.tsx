@@ -21,33 +21,35 @@ export default function Contact() {
   ]
 
   return (
-    <section id="lien-he" aria-labelledby="contact-title" className="bg-ivory py-16 lg:py-26">
+    <section id="lien-he" aria-labelledby="contact-title" className="bg-cream py-16 lg:py-26">
       <div className="container-mia grid gap-10 lg:grid-cols-12 lg:gap-16 xl:gap-20">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow={c.eyebrow} title={c.title} lead={c.lead} align="left" id="contact-title" />
+          <SectionHeading index="07" eyebrow={c.eyebrow} title={c.title} lead={c.lead} id="contact-title" />
 
-          <address className="mt-8 grid gap-3 not-italic lg:mt-12">
+          <address className="mt-8 border-t border-sand not-italic lg:mt-10">
             {rows.map((r, i) => {
               const body = (
                 <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-olive-mist text-olive-deep transition-colors group-hover:bg-olive-deep group-hover:text-white">
-                    {r.icon}
-                  </span>
+                  <span className="mt-0.5 shrink-0 text-olive-deep">{r.icon}</span>
                   <span className="min-w-0">
-                    <span className="block text-xs font-medium uppercase tracking-[0.16em] text-taupe">{r.label}</span>
+                    <span className="block text-[0.8125rem] font-medium text-brown">{r.label}</span>
                     <span className="mt-1 block text-[0.9375rem] leading-snug text-espresso">{r.value}</span>
                   </span>
                 </>
               )
-              const cls = 'group flex items-center gap-4 rounded-2xl border border-beige p-4 transition-colors'
+              const cls = 'flex items-start gap-4 border-b border-sand py-4'
               return (
                 <div key={r.label} data-reveal="up" style={{ '--reveal-delay': `${i * 80}ms` } as React.CSSProperties}>
                   {r.href ? (
-                    <a href={r.href} {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`${cls} hover:border-sand hover:bg-cream`}>
+                    <a
+                      href={r.href}
+                      {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className={`${cls} group transition-colors hover:bg-ivory/60 [&_span.block:last-child]:underline-offset-4 hover:[&_span.block:last-child]:underline`}
+                    >
                       {body}
                     </a>
                   ) : (
-                    <div className={`${cls} bg-cream/60`}>{body}</div>
+                    <div className={cls}>{body}</div>
                   )}
                 </div>
               )
@@ -67,7 +69,7 @@ export default function Contact() {
         </div>
 
         <div data-reveal="right" className="lg:col-span-7">
-          <div className="relative h-[22rem] overflow-hidden rounded-2xl border border-beige bg-cream sm:h-[28rem] lg:h-full lg:min-h-[34rem]">
+          <div className="relative h-[22rem] overflow-hidden rounded-2xl border border-beige bg-ivory sm:h-[28rem] lg:h-full lg:min-h-[34rem]">
             <iframe
               src={mapEmbedSrc}
               title={`Bản đồ đường đến ${site.name}`}

@@ -26,22 +26,24 @@ const raw = {
     titleAccent: 'tay nghề vững vàng',
     titleTail: 'cùng MIA',
     lead: 'MIA Beauty & Academy kết hợp dịch vụ nối mi, uốn mi, chân mày chỉn chu cùng chương trình đào tạo nghề thực hành trên mẫu thật, lớp học quy mô nhỏ.',
-    chips: ['Đào tạo Việt – Anh', 'Thực hành mẫu thật', 'Lớp học quy mô nhỏ'],
-    mainImage: I('hero/lop-hoc-anh-den', 1400, 2338, 'Giảng viên MIA hướng dẫn học viên thực hành dưới ánh đèn lớp học'),
-    sideImage: I('hero/noi-mi-ket-qua', 1324, 1766, 'Kết quả nối mi thiết kế tại MIA Beauty & Academy'),
-    sideCaption: 'Nối mi thiết kế',
-    scrollHint: 'Cuộn để khám phá',
+    mainImage: I('hero/lop-hoc-thuc-hanh', 1800, 1201, 'Học viên thực hành nối mi trên mẫu thật tại phòng học MIA, biển hiệu Brow & Lash Training trên tường'),
+    // TODO(asset): ảnh có nhãn hiệu KIKO Milano — chờ khách xác nhận quyền sử dụng (REQUIREMENTS Q10)
+    productImage: I('hero/kep-bam-mi', 480, 948, 'Hộp kẹp bấm mi KIKO Milano Eyelash Curler'),
   },
 
   about: {
-    eyebrow: 'Về MIA',
+    // Tiêu đề lớn của section + câu dẫn (REQUIREMENTS 15.4)
+    heading: 'Về MIA',
     title: 'Làm đẹp chỉn chu, đào tạo tận tâm',
-    body: 'MIA Beauty & Academy là thương hiệu làm đẹp chuyên chăm sóc và tạo kiểu mi, chân mày, đồng thời đào tạo nghề cho những học viên mong muốn phát triển trong ngành beauty. Chúng tôi hướng đến trải nghiệm chăm sóc sắc đẹp chỉn chu, đồng thời giúp học viên tiếp cận kiến thức và kỹ thuật thực hành nối mi, uốn mi và tạo kiểu chân mày.',
+    body: [
+      'MIA Beauty & Academy là thương hiệu làm đẹp chuyên chăm sóc và tạo kiểu mi, chân mày, đồng thời đào tạo nghề cho những học viên mong muốn phát triển trong ngành beauty.',
+      'Chúng tôi hướng đến trải nghiệm chăm sóc sắc đẹp chỉn chu, đồng thời giúp học viên tiếp cận kiến thức và kỹ thuật thực hành nối mi, uốn mi và tạo kiểu chân mày.',
+    ],
     highlights: [
       { title: `Từ năm ${site.since}`, text: 'Hoạt động trong lĩnh vực nối mi và nail' },
       { title: 'Beauty & Academy', text: 'Kết hợp dịch vụ làm đẹp với đào tạo chuyên môn' },
     ],
-    mainImage: I('about/nhan-dien-thuong-hieu', 1400, 1867, 'Túi vải in logo MIA Beauty & Academy Since 2015 tại cơ sở'),
+    mainImage: I('hero/lop-hoc-anh-den', 1400, 2338, 'Giảng viên MIA hướng dẫn học viên thực hành dưới ánh đèn lớp học'),
     sideImage: I('about/hoc-vien-tai-mia', 1400, 1867, 'Học viên chụp ảnh cùng giảng viên trước bảng hiệu MIA Beauty'),
   },
 
@@ -106,79 +108,119 @@ const raw = {
         image: I('services/dung-cu-mi-nail', 1400, 1867, 'Giỏ cọ chải mi và dụng cụ ngành mi tại MIA'),
       },
     ],
+    cta: 'Đặt lịch',
+    ctaHint: 'Chưa chắc chọn dịch vụ nào? MIA sẽ tư vấn kiểu mi phù hợp với bạn.',
     noteTitle: 'Lưu ý về giá',
     note: `${site.priceNote} Chi phí tùy thuộc kỹ thuật thực hiện, kiểu dáng mi và tình trạng mi.`,
   },
 
   academy: {
     eyebrow: 'MIA Academy',
-    title: 'Học nghề mi & chân mày bài bản cùng MIA',
+    // Tiêu đề 2 dòng: dòng 2 tô màu nhấn (bố cục chia đôi, 01/12/2026)
+    title: 'Học nghề mi & chân mày',
+    titleAccent: 'bài bản cùng MIA',
     lead: 'Lộ trình dành cho người mới bắt đầu và kỹ thuật viên muốn nâng cao tay nghề, học bằng tiếng Việt hoặc tiếng Anh.',
+    // Storytelling: lộ trình học (REQUIREMENTS 4, 6 — không thêm thời lượng/số liệu)
+    journeyLabel: 'Lộ trình học tại MIA',
+    journeyImage: I('gallery/giang-vien-kem-hoc-vien', 1400, 1867, 'Giảng viên MIA kèm học viên thực hành trên mẫu thật'),
+    journey: [
+      { title: 'Người mới bắt đầu', text: 'Làm quen kỹ thuật nối mi, uốn mi và chân mày, học bằng tiếng Việt hoặc tiếng Anh.' },
+      { title: 'Thực hành mẫu thật', text: 'Thực hành trực tiếp trên mẫu thật trong lớp học quy mô nhỏ, giảng viên theo sát.' },
+      { title: 'Nâng cao tay nghề', text: 'Dành cho kỹ thuật viên đã có nghề muốn hoàn thiện kỹ thuật, tự tin phục vụ khách.' },
+    ],
+    coursesLabel: 'Các khóa học',
+    coursesBanner: { title: 'Khóa học tại MIA', sub: 'MIA Academy' },
+    coursesHint: 'Rê chuột hoặc chạm vào từng ô ảnh để xem chi tiết khóa học.',
     courses: [
       {
         no: '01',
         title: 'Khóa nối mi',
         text: 'Dành cho người mới bắt đầu và kỹ thuật viên muốn nâng cao tay nghề nối mi, thực hành trên mẫu thật trong lớp học nhỏ.',
         prefill: 'Khóa nối mi',
+        image: I('services/noi-mi', 1324, 1766, 'Cận cảnh hàng mi nối kiểu thiết kế tại MIA'),
       },
       {
         no: '02',
         title: 'Khóa uốn mi',
         text: 'Học kỹ thuật uốn mi và phủ đen mi, được hướng dẫn thực hành trực tiếp trên mẫu thật, giảng dạy bằng tiếng Việt hoặc tiếng Anh.',
         prefill: 'Khóa uốn mi',
+        image: I('services/uon-mi-phu-den', 1400, 1400, 'Hàng mi trước và sau khi uốn mi, phủ đen mi'),
       },
       {
         no: '03',
         title: 'Khóa định hình chân mày Brow Lamination',
         text: 'Học định hình, cán chỉnh chân mày giúp lông mày vào nếp, hài hòa khuôn mặt trong lớp học quy mô nhỏ.',
         prefill: 'Khóa định hình chân mày (Brow Lamination)',
+        image: I('services/chan-may-brow-lamination', 1400, 1858, 'Chân mày trước và sau Brow Lamination do học viên MIA thực hiện'),
       },
     ],
     priceLabel: 'Liên hệ để nhận học phí',
-    cta: 'Đăng ký tư vấn khóa học',
+    cta: 'Đăng ký học',
     // TODO(content): thời lượng, lịch khai giảng từng khóa — chờ khách (Q7)
     note: 'Thời lượng, lịch khai giảng và học phí sẽ được MIA tư vấn trực tiếp theo nhu cầu của bạn.',
     image: I('academy/lop-hoc-slide-tieng-anh', 1400, 1867, 'Lớp học tại MIA với slide bài giảng tiếng Anh về kỹ thuật gắn mi'),
     imageBadge: 'Giảng dạy song ngữ Việt – Anh',
+    video: {
+      src: '/videos/huong-dan-hoc-vien.mp4',
+      poster: '/videos/huong-dan-hoc-vien-poster.webp',
+      alt: 'Video giảng viên MIA hướng dẫn học viên trong lớp học',
+      label: 'Video lớp học',
+    },
   },
 
   why: {
     eyebrow: 'Vì sao chọn MIA',
     title: 'Điều làm nên sự khác biệt của MIA',
+    // Rút gọn còn 3 lý do (01/12/2026, yêu cầu người dùng) — USP 4 "mẫu thật" & 5 "lớp nhỏ" đã nêu ở section Đào tạo
     items: [
-      { no: '01', title: `Từ năm ${site.since}`, text: 'Gắn bó với lĩnh vực nối mi và nail từ năm 2015, tích lũy kinh nghiệm thực tế.' },
-      { no: '02', title: 'Làm đẹp kết hợp đào tạo', text: 'Vừa phục vụ khách làm đẹp vừa đào tạo chuyên môn, kiến thức luôn gắn với thực tế.' },
-      { no: '03', title: 'Song ngữ Việt – Anh', text: 'Chương trình đào tạo bằng tiếng Việt và tiếng Anh, phù hợp cả học viên quốc tế.' },
-      { no: '04', title: 'Thực hành trên mẫu thật', text: 'Học viên thực hành trực tiếp trên mẫu thật để tự tin khi làm việc với khách hàng.' },
-      { no: '05', title: 'Lớp học quy mô nhỏ', text: 'Sĩ số nhỏ giúp giảng viên theo sát và hướng dẫn kỹ lưỡng từng học viên.' },
+      {
+        no: '01',
+        title: `Từ năm ${site.since}`,
+        text: 'Gắn bó với lĩnh vực nối mi và nail từ năm 2015, tích lũy kinh nghiệm thực tế.',
+        image: I('about/nhan-dien-thuong-hieu', 1400, 1867, 'Túi vải in logo MIA Beauty & Academy Since 2015'),
+      },
+      {
+        no: '02',
+        title: 'Làm đẹp kết hợp đào tạo',
+        text: 'Vừa phục vụ khách làm đẹp vừa đào tạo chuyên môn, kiến thức luôn gắn với thực tế.',
+        image: I('gallery/huong-dan-thuc-hanh', 1400, 1400, 'Giảng viên hướng dẫn học viên thực hành tại MIA'),
+      },
+      {
+        no: '03',
+        title: 'Song ngữ Việt – Anh',
+        text: 'Chương trình đào tạo bằng tiếng Việt và tiếng Anh, phù hợp cả học viên quốc tế.',
+        image: I('gallery/hoc-vien-quoc-te', 1290, 1720, 'Học viên quốc tế tham gia khóa học tại MIA'),
+      },
     ],
     image: I('why/giang-vien-dung-bang', 1400, 1867, 'Giảng viên MIA đứng bảng giảng bài trong lớp học'),
+    cta: 'Đăng ký học',
   },
 
   gallery: {
     eyebrow: 'Thư viện',
     title: 'Khoảnh khắc thật tại MIA',
-    lead: 'Hình ảnh và video thực tế từ dịch vụ làm đẹp và các lớp học tại MIA Beauty & Academy.',
     more: 'Xem thêm',
     less: 'Thu gọn',
   },
 
   booking: {
-    eyebrow: 'Đặt lịch',
-    title: 'Đặt lịch làm đẹp cùng MIA',
-    lead: 'Để lại thông tin, MIA sẽ liên hệ xác nhận lịch hẹn và tư vấn kiểu mi phù hợp với bạn.',
-    steps: ['Chọn dịch vụ & thời gian mong muốn', 'MIA gọi lại xác nhận lịch hẹn', 'Đến MIA và tận hưởng trải nghiệm'],
-    image: I('booking/noi-mi-thick-wispy', 1400, 1745, 'Khách hàng với bộ mi Thick Wispy tại MIA'),
-    success: 'MIA Beauty & Academy đã nhận yêu cầu. Chúng tôi sẽ liên hệ để xác nhận lịch hẹn.',
-  },
-
-  enroll: {
-    eyebrow: 'Tuyển học viên',
-    title: 'Đăng ký tư vấn khóa học',
-    lead: 'Chọn khóa học và trình độ hiện tại, MIA sẽ liên hệ tư vấn lộ trình, lịch học và học phí.',
-    perks: ['Học bằng tiếng Việt hoặc tiếng Anh', 'Thực hành trên mẫu thật', 'Lớp học quy mô nhỏ'],
-    image: I('enroll/hoc-vien-tot-nghiep', 1400, 1867, 'Học viên MIA nhận chứng nhận hoàn thành khóa học'),
-    success: 'Cảm ơn bạn đã quan tâm! MIA Beauty & Academy sẽ liên hệ tư vấn lộ trình và học phí.',
+    eyebrow: 'Đặt lịch & Đăng ký học',
+    title: 'Đặt lịch hẹn & đăng ký học tại MIA',
+    lead: 'Chọn đặt lịch làm đẹp hoặc đăng ký khóa học, MIA sẽ liên hệ xác nhận và tư vấn cho bạn.',
+    tabs: { beauty: 'Đặt lịch làm đẹp', course: 'Đăng ký khóa học' },
+    hoursLabel: 'Giờ hẹn',
+    beauty: {
+      heading: 'Quy trình đặt lịch',
+      steps: ['Chọn dịch vụ & thời gian mong muốn', 'MIA gọi lại xác nhận lịch hẹn', 'Đến MIA và tận hưởng trải nghiệm'],
+      image: I('booking/noi-mi-thick-wispy', 1400, 1745, 'Khách hàng với bộ mi Thick Wispy tại MIA'),
+      success: 'MIA Beauty & Academy đã nhận yêu cầu. Chúng tôi sẽ liên hệ để xác nhận lịch hẹn.',
+    },
+    course: {
+      heading: 'Học tại MIA Academy',
+      steps: ['Học bằng tiếng Việt hoặc tiếng Anh', 'Thực hành trên mẫu thật', 'Lớp học quy mô nhỏ'],
+      image: I('enroll/hoc-vien-tot-nghiep', 1400, 1867, 'Học viên MIA nhận chứng nhận hoàn thành khóa học'),
+      success: 'Cảm ơn bạn đã quan tâm! MIA Beauty & Academy sẽ liên hệ tư vấn lộ trình và học phí.',
+    },
   },
 
   contact: {

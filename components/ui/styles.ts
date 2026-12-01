@@ -3,7 +3,7 @@ const btnBase =
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive-deep'
 
 export const btn = {
-  primary: `${btnBase} bg-olive-deep text-white shadow-[0_10px_24px_-12px_rgb(95_107_71/0.7)] hover:bg-olive-ink`,
+  primary: `${btnBase} bg-olive-deep text-white hover:bg-olive-ink`,
   outline: `${btnBase} border border-brown text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory`,
   ghostLight: `${btnBase} border border-ivory/40 text-ivory hover:bg-ivory hover:text-espresso`,
   md: 'h-11 px-5 text-sm',

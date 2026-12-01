@@ -76,35 +76,42 @@ body {
   overflow-x: clip;
 }
 
-* {
-  border-color: var(--color-beige);
-}
+/*
+ * Quy tắc nền đặt trong @layer base: CSS ngoài layer luôn thắng utility của Tailwind
+ * và style của antd (layer "antd"), làm mất màu viền như border-brown / border-olive-deep.
+ */
+@layer base {
+  * {
+    border-color: var(--color-beige);
+  }
 
-::selection {
-  background: var(--color-olive-soft);
-  color: var(--color-espresso);
-}
+  /* Bôi đen chữ: olive-deep + trắng (5.71:1) — không trùng nền nào trên trang (REQUIREMENTS 9.2.1) */
+  ::selection {
+    background: var(--color-olive-deep);
+    color: white;
+  }
 
-/* Chống rớt 1 chữ xuống dòng cuối (kết hợp NBSP trong lib/text.ts) */
-p,
-li,
-blockquote,
-figcaption,
-label,
-dd {
-  text-wrap: pretty;
-}
+  /* Chống rớt 1 chữ xuống dòng cuối (kết hợp NBSP trong lib/text.ts) */
+  p,
+  li,
+  blockquote,
+  figcaption,
+  label,
+  dd {
+    text-wrap: pretty;
+  }
 
-h1,
-h2,
-h3,
-h4 {
-  text-wrap: balance;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-olive-deep);
-  outline-offset: 3px;
+  :focus-visible {
+    outline: 2px solid var(--color-olive-deep);
+    outline-offset: 3px;
+  }
 }
 
 /* ============ Utilities ============ */
@@ -128,53 +135,48 @@ h4 {
   }
 }
 
-@utility glass-panel {
-  background: rgb(255 253 249 / 0.86);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-}
-
 /* Hình vòm (arch) cho ảnh */
 @utility arch {
   border-radius: 999px 999px 1.25rem 1.25rem;
 }
 
 /* ============ Animation: reveal khi cuộn ============ */
-[data-reveal] {
+/* Chỉ ẩn khi RevealObserver đã chạy (html[data-reveal-ready]) — JS lỗi/chậm thì nội dung vẫn hiện */
+:root[data-reveal-ready] [data-reveal] {
   opacity: 0;
   transition:
     opacity 0.9s ease,
     transform 0.9s var(--ease-soft);
 }
 
-[data-reveal='left'] {
-  transform: translateX(-48px);
+:root[data-reveal-ready] [data-reveal='left'] {
+  transform: translateX(-20px);
 }
 
-[data-reveal='right'] {
-  transform: translateX(48px);
+:root[data-reveal-ready] [data-reveal='right'] {
+  transform: translateX(20px);
 }
 
-[data-reveal='up'] {
-  transform: translateY(36px);
+:root[data-reveal-ready] [data-reveal='up'] {
+  transform: translateY(18px);
 }
 
-[data-reveal='flip'] {
+:root[data-reveal-ready] [data-reveal='flip'] {
   transform: perspective(900px) rotateX(-28deg) translateY(24px);
   transform-origin: top center;
 }
 
-[data-reveal='grow-x'] {
+:root[data-reveal-ready] [data-reveal='grow-x'] {
   transform: scaleX(0);
   transform-origin: left center;
 }
 
-[data-reveal='grow-c'] {
+:root[data-reveal-ready] [data-reveal='grow-c'] {
   transform: scaleX(0);
   transform-origin: center;
 }
 
-[data-reveal='blur'] {
+:root[data-reveal-ready] [data-reveal='blur'] {
   transform: translateY(18px);
   filter: blur(8px);
   transition:
@@ -183,7 +185,7 @@ h4 {
     filter 0.9s ease;
 }
 
-[data-reveal].is-revealed {
+:root[data-reveal-ready] [data-reveal][data-revealed] {
   opacity: 1;
   transform: none;
   filter: none;
@@ -191,12 +193,12 @@ h4 {
 }
 
 /* Ảnh trong khối: phóng to rồi "lắng" về đúng cỡ khi hiện */
-[data-reveal] .reveal-zoom {
-  transform: scale(1.14);
+:root[data-reveal-ready] [data-reveal] .reveal-zoom {
+  transform: scale(1.05);
   transition: transform 1.6s var(--ease-soft);
 }
 
-[data-reveal].is-revealed .reveal-zoom {
+:root[data-reveal-ready] [data-reveal][data-revealed] .reveal-zoom {
   transform: scale(1);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -254,34 +256,46 @@ h4 {
   transform-origin: bottom center;
 }
 
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spin-slow {
-  animation: spin-slow 28s linear infinite;
-}
-
-@keyframes scroll-dot {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-
-  30% {
-    opacity: 1;
-  }
-
+/* Nổi bồng bềnh trên mặt nước: nhấp nhô + lắc nghiêng lệch pha (ảnh sản phẩm Hero) */
+@keyframes water-float {
+  0%,
   100% {
-    transform: translateY(14px);
-    opacity: 0;
+    transform: translateY(0) rotate(-1.2deg);
+  }
+
+  25% {
+    transform: translateY(-9px) rotate(0.4deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(1.4deg);
+  }
+
+  75% {
+    transform: translateY(-12px) rotate(-0.3deg);
   }
 }
 
-.scroll-dot {
-  animation: scroll-dot 1.8s ease-in-out infinite;
+.water-float {
+  animation: water-float 7s ease-in-out infinite;
+  transform-origin: 50% 70%;
+  will-change: transform;
+}
+
+/* AnimatedText: từng chữ cái "thở" bằng trục wght của variable font (Cormorant Garamond 300–700) */
+@keyframes breath {
+  from {
+    font-variation-settings: 'wght' var(--breath-min, 400);
+  }
+
+  to {
+    font-variation-settings: 'wght' var(--breath-max, 700);
+  }
+}
+
+.animated-text__char {
+  font-variation-settings: 'wght' var(--breath-min, 400);
+  animation: breath 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate both;
 }
 
 /* Lightbox thư viện */
@@ -301,6 +315,23 @@ h4 {
   animation: lightbox-fade 0.3s ease-out;
 }
 
+/* Ô hình thoi ở thư viện (tab "Tất cả"); --gap tạo khe ivory giữa các ô */
+.diamond {
+  --gap: 3px;
+  clip-path: polygon(50% var(--gap), calc(100% - var(--gap)) 50%, 50% calc(100% - var(--gap)), var(--gap) 50%);
+}
+
+/* Thanh tiến trình xem trước video (thư viện, tab Video) */
+@keyframes preview-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -315,35 +346,27 @@ h4 {
   animation: fade-in 0.45s ease-out both;
 }
 
-@media (scripting: none) {
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  [data-reveal] {
+  :root[data-reveal-ready] [data-reveal] {
     opacity: 1;
     transform: none;
     filter: none;
     transition: none;
   }
 
-  [data-reveal] .reveal-zoom {
+  :root[data-reveal-ready] [data-reveal] .reveal-zoom {
     transform: none;
     transition: none;
   }
 
   .deco-float,
+  .water-float,
+  .animated-text__char,
   .lightbox-fade,
-  .spin-slow,
-  .scroll-dot,
   .hero-in,
   .hero-img-in,
   .fade-in {

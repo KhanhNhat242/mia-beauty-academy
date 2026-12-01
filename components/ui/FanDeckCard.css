@@ -1,0 +1,141 @@
+/* Fan Deck — bản gốc không kèm CSS; viết lại theo token @theme (REQUIREMENTS 9.2). Đặt trong layer components để utility Tailwind ghi đè được. */
+@layer components {
+  .fd {
+    --w: clamp(12.5rem, 56vw, 17rem);
+    --spread: min(30rem, 52vw);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow-x: clip; /* thẻ xòe rộng trên mobile không gây cuộn ngang */
+  }
+
+  .fd__hand {
+    position: relative;
+    width: 100%;
+    /* ảnh 4:5 + phần chữ + khoảng nhấc/vòng cung */
+    height: calc(var(--w) * 1.25 + 9rem);
+    touch-action: pan-y;
+  }
+
+  .fd__card {
+    --x: calc(var(--i) * 5px);
+    --y: calc(var(--i) * -4px);
+    --rot: var(--r);
+    --lift: 0px;
+    position: absolute;
+    top: 3rem;
+    left: 50%;
+    width: var(--w);
+    margin-left: calc(var(--w) / -2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-beige);
+    border-radius: 1rem;
+    background: var(--color-ivory);
+    text-align: left;
+    cursor: pointer;
+    transform-origin: 50% 110%;
+    transform: translate(var(--x), calc(var(--y) + var(--lift))) rotate(var(--rot));
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-espresso) 8%, transparent);
+    transition:
+      transform 0.5s var(--ease),
+      box-shadow 0.4s ease;
+  }
+
+  .fd__card[data-top] {
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-espresso) 45%, transparent);
+  }
+
+  /* Xòe hình quạt */
+  .fd[data-open] .fd__card {
+    --x: calc(var(--f) * var(--spread));
+    --y: calc(var(--f) * var(--f) * 5rem);
+    --rot: calc(var(--f) * 26deg);
+  }
+
+  .fd[data-open] .fd__card[data-over] {
+    --lift: -1.25rem;
+    box-shadow: 0 22px 44px -18px color-mix(in srgb, var(--color-espresso) 50%, transparent);
+  }
+
+  /* Nhấc khỏi xấp trước khi đặt lên trên cùng */
+  .fd .fd__card[data-lift] {
+    --lift: -42%;
+  }
+
+  .fd__card:focus-visible {
+    outline: 2px solid var(--color-olive-deep);
+    outline-offset: 3px;
+  }
+
+  .fd__art {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    background: var(--color-beige);
+  }
+
+  .fd__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0.875rem 0.875rem;
+  }
+
+  .fd__meta {
+    font-size: 0.75rem;
+    color: var(--color-brown);
+  }
+
+  .fd__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-espresso);
+  }
+
+  .fd__ctl {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-espresso);
+  }
+
+  .fd__ctl button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-sand);
+    border-radius: 9999px;
+    color: var(--color-espresso);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .fd__ctl button:hover {
+    background: var(--color-olive-deep);
+    border-color: var(--color-olive-deep);
+    color: white;
+  }
+
+  .fd__ctl button:focus-visible {
+    outline: 2px solid var(--color-olive-deep);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fd__card {
+      transition: none;
+    }
+  }
+}

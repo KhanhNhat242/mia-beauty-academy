@@ -2,13 +2,12 @@ import Image from 'next/image'
 import { content, logo } from '@/lib/content'
 import { navItems, site } from '@/lib/site-config'
 import { noOrphan } from '@/lib/text'
-import { FacebookIcon, LashOrnament, MapPinIcon, PhoneIcon, ZaloIcon } from '@/components/ui/Icons'
+import { FacebookIcon, MapPinIcon, PhoneIcon, ZaloIcon } from '@/components/ui/Icons'
 
 export default function Footer() {
   const f = content.footer
   return (
-    <footer className="relative overflow-hidden bg-espresso pt-12 pb-8 text-ivory lg:pt-16 lg:pb-10">
-      <LashOrnament className="pointer-events-none absolute -top-2 right-[6%] hidden w-44 text-ivory/10 lg:block" />
+    <footer className="bg-espresso pt-12 pb-8 text-ivory lg:pt-16 lg:pb-10">
       <div className="container-mia">
         <div className="grid gap-10 md:grid-cols-12 lg:gap-12">
           <div className="md:col-span-5">
@@ -17,11 +16,11 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Liên kết chân trang" className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-olive-soft">Khám phá</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 md:grid-cols-1">
+            <p className="text-sm font-medium text-olive-soft">Khám phá</p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 md:grid-cols-1">
               {[...navItems, { id: 'dat-lich', label: 'Đặt lịch' }, { id: 'tuyen-hoc-vien', label: 'Tuyển học viên' }].map((n) => (
                 <li key={n.id}>
-                  <a href={`#${n.id}`} className="text-[0.9375rem] text-ivory/75 transition-colors hover:text-ivory">
+                  <a href={`#${n.id}`} className="inline-flex min-h-11 items-center text-[0.9375rem] text-ivory/75 transition-colors hover:text-ivory">
                     {n.label}
                   </a>
                 </li>
@@ -30,7 +29,7 @@ export default function Footer() {
           </nav>
 
           <div className="md:col-span-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-olive-soft">Liên hệ</p>
+            <p className="text-sm font-medium text-olive-soft">Liên hệ</p>
             <ul className="mt-5 grid gap-4 text-[0.9375rem] text-ivory/80">
               <li className="flex gap-3">
                 <MapPinIcon className="mt-0.5 shrink-0 text-olive-soft" />
@@ -54,7 +53,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-ivory/15 pt-6 text-[0.8125rem] text-ivory/55 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+        <div className="mt-12 flex flex-col gap-2 border-t border-ivory/15 pt-6 text-[0.8125rem] text-ivory/70 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
           <p>{f.copyright}</p>
           <p>{site.serviceArea}</p>
         </div>
