@@ -1,0 +1,352 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* ============ Design tokens — REQUIREMENTS mục 9.2 ============ */
+@theme {
+  --color-ivory: #FFFDF9;
+  --color-cream: #F7F2EA;
+  --color-beige: #EFE8DC;
+  --color-sand: #D9C8B4;
+  --color-taupe: #B08F74;
+  --color-brown: #7A5C48;
+  --color-espresso: #3E3027;
+  --color-olive-soft: #C9CFB4;
+  --color-olive: #8A9470;
+  --color-olive-deep: #5F6B47;
+  --color-olive-mist: #EEEFE3;
+  --color-olive-ink: #4E5839;
+
+  --breakpoint-3xl: 120rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+/* ============ Base ============ */
+:root {
+  --header-h: 4rem;
+  color-scheme: light; /* Website luôn ở chế độ sáng (R3) */
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}
+
+/* Màn hình lớn: phóng nhẹ toàn bộ thang rem → không còn khoảng trống thừa */
+@media (width >= 120rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (width >= 150rem) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (width >= 200rem) {
+  html {
+    font-size: 150%;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+}
+
+/* Chặn tràn ngang – dùng clip thay vì hidden để không phá position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+* {
+  border-color: var(--color-beige);
+}
+
+::selection {
+  background: var(--color-olive-soft);
+  color: var(--color-espresso);
+}
+
+/* Chống rớt 1 chữ xuống dòng cuối (kết hợp NBSP trong lib/text.ts) */
+p,
+li,
+blockquote,
+figcaption,
+label,
+dd {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-olive-deep);
+  outline-offset: 3px;
+}
+
+/* ============ Utilities ============ */
+@utility container-mia {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+
+  /* Màn rất lớn (≥ 2400px): nới khung để không trống hai bên */
+  @media (width >= 150rem) {
+    max-width: 100rem;
+  }
+}
+
+@utility glass-panel {
+  background: rgb(255 253 249 / 0.86);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
+/* Hình vòm (arch) cho ảnh */
+@utility arch {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+}
+
+/* ============ Animation: reveal khi cuộn ============ */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease-soft);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-48px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(48px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(36px);
+}
+
+[data-reveal='flip'] {
+  transform: perspective(900px) rotateX(-28deg) translateY(24px);
+  transform-origin: top center;
+}
+
+[data-reveal='grow-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='grow-c'] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease-soft),
+    filter 0.9s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh trong khối: phóng to rồi "lắng" về đúng cỡ khi hiện */
+[data-reveal] .reveal-zoom {
+  transform: scale(1.14);
+  transition: transform 1.6s var(--ease-soft);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Hero xuất hiện ngay khi tải trang (không chờ JS) */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in {
+  animation: hero-in 1s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-img-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-img-in {
+  animation: hero-img-in 1.4s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Hoạ tiết SVG trang trí bồng bềnh */
+@keyframes deco-float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.deco-float {
+  animation: deco-float 9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+.scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+/* Lightbox thư viện */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.45s ease-out both;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  [data-reveal] .reveal-zoom {
+    transform: none;
+    transition: none;
+  }
+
+  .deco-float,
+  .lightbox-fade,
+  .spin-slow,
+  .scroll-dot,
+  .hero-in,
+  .hero-img-in,
+  .fade-in {
+    animation: none;
+  }
+}
