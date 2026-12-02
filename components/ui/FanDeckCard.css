@@ -14,8 +14,8 @@
   .fd__hand {
     position: relative;
     width: 100%;
-    /* ảnh 4:5 + phần chữ + khoảng nhấc/vòng cung */
-    height: calc(var(--w) * 1.25 + 9rem);
+    /* ảnh 4:5 + khoảng nhấc/vòng cung (không còn phần chữ dưới thẻ) */
+    height: calc(var(--w) * 1.25 + 6rem);
     touch-action: pan-y;
   }
 
@@ -76,61 +76,6 @@
     display: block;
     aspect-ratio: 4 / 5;
     background: var(--color-beige);
-  }
-
-  .fd__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    padding: 0.75rem 0.875rem 0.875rem;
-  }
-
-  .fd__meta {
-    font-size: 0.75rem;
-    color: var(--color-brown);
-  }
-
-  .fd__title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    font-size: 0.875rem;
-    line-height: 1.4;
-    color: var(--color-espresso);
-  }
-
-  .fd__ctl {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--color-espresso);
-  }
-
-  .fd__ctl button {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--color-sand);
-    border-radius: 9999px;
-    color: var(--color-espresso);
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
-  }
-
-  .fd__ctl button:hover {
-    background: var(--color-olive-deep);
-    border-color: var(--color-olive-deep);
-    color: white;
-  }
-
-  .fd__ctl button:focus-visible {
-    outline: 2px solid var(--color-olive-deep);
-    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

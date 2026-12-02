@@ -64,6 +64,8 @@ export default function Header() {
   const current = groupOf[active] ?? active
   // Nền đặc khi đã rời Hero hoặc đang mở menu mobile
   const solid = !inHero || open
+  // 2 nút CTA trên dòng logo: ẩn khi ở Hero (Hero đã có 2 CTA) và khi mở menu mobile (menu đã có 2 nút riêng)
+  const showCta = !inHero && !open
 
   return (
     <header
@@ -124,11 +126,11 @@ export default function Header() {
           aria-hidden
         />
 
-        {/* 2 nút CTA: thu gọn khi ở Hero (Hero đã có sẵn 2 CTA) */}
+        {/* 2 nút CTA: thu gọn khi ở Hero hoặc khi đang mở menu mobile */}
         <div
-          inert={!solid}
+          inert={!showCta}
           className={`flex items-center gap-1.5 overflow-hidden transition-[max-width,opacity,margin] duration-500 ease-(--ease-soft) sm:gap-3 ${
-            solid ? 'max-w-[24rem] opacity-100' : 'max-w-0 opacity-0'
+            showCta ? 'max-w-[24rem] opacity-100' : 'max-w-0 opacity-0'
           }`}
         >
           <a href="#dat-lich" className={`${btn.primary} ${btn.md} max-sm:px-3.5 max-sm:text-[0.8125rem]`}>

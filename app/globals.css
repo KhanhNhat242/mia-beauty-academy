@@ -282,6 +282,58 @@ body {
   will-change: transform;
 }
 
+/*
+ * Biến thể chỉ nhấp nhô dọc (không xoay) — dùng cho ảnh nền About có chữ ivory bên trong:
+ * chữ chạy .water-bob-counter cùng nhịp để đứng yên, khớp với tiêu đề phía dưới.
+ */
+@keyframes water-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-9px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+
+  75% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes water-bob-counter {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(9px);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+
+  75% {
+    transform: translateY(12px);
+  }
+}
+
+.water-bob,
+.water-bob-counter {
+  animation: water-bob 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.water-bob-counter {
+  animation-name: water-bob-counter;
+}
+
 /* AnimatedText: từng chữ cái "thở" bằng trục wght của variable font (Cormorant Garamond 300–700) */
 @keyframes breath {
   from {
@@ -365,6 +417,8 @@ body {
 
   .deco-float,
   .water-float,
+  .water-bob,
+  .water-bob-counter,
   .animated-text__char,
   .lightbox-fade,
   .hero-in,

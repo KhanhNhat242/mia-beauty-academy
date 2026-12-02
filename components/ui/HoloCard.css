@@ -1,0 +1,131 @@
+/*
+ * HoloCard — CSS chuyển từ ProfileCard (React Bits), chỉ giữ phần ảnh.
+ * Màu lấy từ token @theme (REQUIREMENTS 9.2): ánh foil dải olive-soft / sand / ivory / beige thay cho cầu vồng hsl của bản gốc.
+ * Thứ tự lớp (dưới → trên): ảnh → foil → glare → shade → viền. Bỏ lớp `sheen` của bản gốc (chỉ lộ quanh ảnh tách nền).
+ */
+@layer components {
+  .holo-card {
+    --hc-light-x: 50%;
+    --hc-light-y: 50%;
+    --hc-pointer-x: 50%;
+    --hc-pointer-y: 50%;
+    --hc-band-x: 50%;
+    --hc-band-y: 50%;
+    --hc-rotate-x: 0deg;
+    --hc-rotate-y: 0deg;
+    --hc-shift-x: 0px;
+    --hc-shift-y: 0px;
+    --hc-tilt: 0;
+    --hc-active: 0;
+    position: relative;
+    perspective: 1200px;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .holo-card__body {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--hc-radius);
+    background: var(--color-cream);
+    box-shadow:
+      0 22px 44px -22px color-mix(in srgb, var(--color-espresso) 35%, transparent),
+      0 6px 16px -10px color-mix(in srgb, var(--color-espresso) 20%, transparent);
+    transform: rotateX(var(--hc-rotate-x)) rotateY(var(--hc-rotate-y));
+    will-change: transform;
+  }
+
+  .holo-card__holo,
+  .holo-card__glare,
+  .holo-card__shade,
+  .holo-card__rim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Ảnh tràn ra mỗi phía một đoạn = parallax để khi trượt không lộ mép */
+  .holo-card__photo {
+    position: absolute;
+    inset: calc(var(--hc-parallax) * -1);
+    transform: translate3d(var(--hc-shift-x), var(--hc-shift-y), 0);
+    pointer-events: none;
+    user-select: none;
+  }
+
+
+  /* Ánh foil: dải màu thương hiệu + vạch chéo, trượt theo con trỏ, hòa trộn soft-light để giữ tone ảnh */
+  .holo-card__holo {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        var(--color-olive-soft) 5%,
+        var(--color-ivory) 10%,
+        var(--color-sand) 15%,
+        var(--color-beige) 20%,
+        var(--color-olive-soft) 25%
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        var(--color-espresso) 0%,
+        var(--color-sand) 3.8%,
+        var(--color-ivory) 4.5%,
+        var(--color-sand) 5.2%,
+        var(--color-espresso) 10%,
+        var(--color-espresso) 12%
+      ),
+      radial-gradient(
+        farthest-corner circle at var(--hc-pointer-x) var(--hc-pointer-y),
+        color-mix(in srgb, var(--color-espresso) 10%, transparent) 12%,
+        color-mix(in srgb, var(--color-espresso) 15%, transparent) 20%,
+        color-mix(in srgb, var(--color-espresso) 25%, transparent) 120%
+      );
+    background-position:
+      0 var(--hc-band-y),
+      var(--hc-band-x) var(--hc-band-y),
+      center;
+    background-size:
+      500% 500%,
+      300% 300%,
+      200% 200%;
+    background-blend-mode: color, hard-light;
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--hc-holo) * 0.75 * (0.4 + 0.6 * var(--hc-active)));
+  }
+
+  .holo-card__glare {
+    background: radial-gradient(
+      farthest-corner circle at var(--hc-light-x) var(--hc-light-y),
+      color-mix(in srgb, var(--color-ivory) 80%, transparent) 0%,
+      color-mix(in srgb, var(--color-ivory) 36%, transparent) 20%,
+      transparent 60%
+    );
+    mix-blend-mode: overlay;
+    opacity: calc(var(--hc-glare) * var(--hc-active));
+  }
+
+  .holo-card__shade {
+    background: radial-gradient(
+      farthest-corner circle at var(--hc-light-x) var(--hc-light-y),
+      transparent 30%,
+      color-mix(in srgb, var(--color-espresso) 18%, transparent) 100%
+    );
+    opacity: calc(var(--hc-glare) * var(--hc-tilt));
+  }
+
+  .holo-card__rim {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-espresso) 8%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-ivory) 70%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holo-card__body {
+      transform: none;
+    }
+  }
+}

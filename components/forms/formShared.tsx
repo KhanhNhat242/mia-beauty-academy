@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Checkbox, Form } from 'antd'
 import type { Rule } from 'antd/es/form'
 import { PREFILL_EVENT, type PrefillDetail, type PrefillTarget } from '@/lib/prefill'
 import { messages, NAME_MAX, NAME_MIN, normalizePhone, PHONE_REGEX } from '@/lib/validation'
@@ -54,4 +55,22 @@ export function SuccessPanel({ message, onReset }: { message: string; onReset: (
   )
 }
 
-export const formNote = 'Thông tin của bạn chỉ dùng để MIA liên hệ tư vấn.'
+/**
+ * Ô xác nhận đồng ý cung cấp thông tin (bắt buộc) — khớp `consent` trong lib/validation.ts.
+ * `purpose`: phần mục đích liên hệ, vd. "liên hệ xác nhận lịch".
+ */
+export function ConsentField({ purpose }: { purpose: string }) {
+  return (
+    <Form.Item
+      name="consent"
+      valuePropName="checked"
+      rules={[{ validator: (_, v?: boolean) => (v ? Promise.resolve() : Promise.reject(new Error(messages.consentRequired))) }]}
+      className="mb-6"
+    >
+      {/* Ô tick cao 24px (controlHeight 48 / 2) = đúng 1 dòng chữ (leading-6) → bám đầu dòng, thẳng hàng cả khi xuống dòng trên mobile */}
+      <Checkbox className="items-start! text-[0.9375rem] leading-6 text-espresso/85 [&_.ant-checkbox]:self-start!">
+        Tôi đồng ý để MIA {purpose}; thông tin được bảo mật.
+      </Checkbox>
+    </Form.Item>
+  )
+}

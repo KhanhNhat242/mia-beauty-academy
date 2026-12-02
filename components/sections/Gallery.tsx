@@ -258,14 +258,14 @@ function Lightbox({
 export default function Gallery() {
   const g = content.gallery
   const [tab, setTab] = useState<GalleryTab>('all')
-  const [expanded, setExpanded] = useState(false)
   const [open, setOpen] = useState<number | null>(null)
 
   const filtered = useMemo(() => (tab === 'all' ? galleryItems : galleryItems.filter((i) => i.tag === tab)), [tab])
   const tabLabel = galleryTabs.find((t) => t.key === tab)?.label ?? ''
 
-  // Tab "Tất cả": chia thành các cụm 7 ô hình thoi; phần lẻ (< 7) xếp thành 1 hàng lưới đầy
-  const shown = expanded ? filtered : filtered.slice(0, CLUSTER)
+  // Tab "Tất cả": chỉ hiện 1 cụm 7 ô hình thoi; ảnh còn lại xem tiếp trong lightbox qua nút "Xem thêm".
+  // Phần lẻ (< 7, khi tổng ảnh ít hơn 1 cụm) xếp thành 1 hàng lưới đầy
+  const shown = filtered.slice(0, CLUSTER)
   const clusters: GalleryItem[][] = []
   for (let i = 0; i + CLUSTER <= shown.length; i += CLUSTER) clusters.push(shown.slice(i, i + CLUSTER))
   const rest = shown.slice(clusters.length * CLUSTER)
@@ -293,10 +293,7 @@ export default function Gallery() {
                   role="tab"
                   aria-selected={active}
                   aria-controls="gallery-panel"
-                  onClick={() => {
-                    setTab(t.key)
-                    setExpanded(false)
-                  }}
+                  onClick={() => setTab(t.key)}
                   className={`h-11 rounded-full px-4 text-sm whitespace-nowrap transition-colors duration-300 sm:px-5 ${
                     active ? 'bg-olive-deep text-white' : 'text-espresso/75 hover:bg-cream hover:text-espresso'
                   }`}
@@ -337,16 +334,11 @@ export default function Gallery() {
                 </ul>
               )}
 
+              {/* "Xem thêm": mở lightbox ngay tại ảnh đầu tiên chưa hiện, dùng ← → để xem tiếp (vẫn lùi được về 7 ảnh đầu) */}
               {filtered.length > CLUSTER && (
                 <div className="mt-8 text-center lg:mt-10">
-                  <button
-                    type="button"
-                    onClick={() => setExpanded((v) => !v)}
-                    className={`${btn.outline} ${btn.lg}`}
-                    aria-expanded={expanded}
-                    aria-controls="gallery-panel"
-                  >
-                    {expanded ? g.less : `${g.more} (${filtered.length - CLUSTER})`}
+                  <button type="button" onClick={() => setOpen(CLUSTER)} className={`${btn.outline} ${btn.lg}`} aria-haspopup="dialog">
+                    {`${g.more} (${filtered.length - CLUSTER})`}
                   </button>
                 </div>
               )}
@@ -370,7 +362,6 @@ export default function Gallery() {
               cards={filtered.map((item) => ({
                 id: item.src,
                 title: item.alt,
-                meta: item.kind === 'video' ? 'Video' : undefined,
                 art: <Thumb item={item} sizes="17rem" />,
               }))}
             />

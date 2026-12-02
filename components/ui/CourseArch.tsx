@@ -79,12 +79,11 @@ type Props = {
   courses: readonly ArchCourse[]
   center: Img
   banner: { title: string; sub: string }
-  hint: string
   priceLabel: string
   label: string
 }
 
-export default function CourseArch({ courses, center, banner, hint, priceLabel, label }: Props) {
+export default function CourseArch({ courses, center, banner, priceLabel, label }: Props) {
   const [active, setActive] = useState<number | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const uid = useId()
@@ -110,13 +109,14 @@ export default function CourseArch({ courses, center, banner, hint, priceLabel, 
       }}
     >
       {/* Khung vòm — tỉ lệ cố định 600 × 560 */}
-      <div className="relative mx-auto aspect-[600/560] w-full max-w-[40rem]">
+      {/* Desktop: rộng tới 54rem nhưng không cao quá màn hình (chừa ~10rem cho tiêu đề nhỏ + khoảng thở) → tỉ lệ 600/560 */}
+      <div className="relative mx-auto aspect-[600/560] w-full max-w-[40rem] lg:max-w-[min(54rem,calc((100svh-10rem)*600/560))]">
         <Sparkle className="absolute top-[52%] left-[1%] size-4 text-taupe sm:size-5" />
         <Sparkle className="absolute top-[52%] right-[1%] size-4 text-taupe sm:size-5" />
 
         {/* Ảnh giữa */}
         <div className="absolute overflow-hidden rounded-full bg-olive-soft" style={CENTER_BOX}>
-          <Image src={center.src} alt={center.alt} fill sizes="(min-width: 1024px) 25rem, 63vw" className="object-cover object-[65%_35%]" />
+          <Image src={center.src} alt={center.alt} fill sizes="(min-width: 1024px) 34rem, 63vw" className="object-cover object-[65%_35%]" />
         </div>
 
         {/* 3 ô khóa học trên vòm */}
@@ -157,7 +157,7 @@ export default function CourseArch({ courses, center, banner, hint, priceLabel, 
                   src={c.image.src}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 17rem, 36vw"
+                  sizes="(min-width: 1024px) 23rem, 36vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 <span className="sr-only">{c.title}</span>
@@ -194,9 +194,9 @@ export default function CourseArch({ courses, center, banner, hint, priceLabel, 
           {course && (
             <div key={course.no} className="fade-in w-[76%] text-center">
               <p className="text-[0.8125rem] font-semibold tabular-nums text-olive-soft">Khóa {course.no}</p>
-              <h4 className="mt-2 font-serif text-[1.375rem] leading-tight lg:text-[1.5rem]">{course.title}</h4>
-              <p className="mx-auto mt-2 line-clamp-4 max-w-[18rem] text-[0.8125rem] leading-relaxed text-ivory/85 lg:text-sm">{course.text}</p>
-              <p className="mt-2 text-[0.75rem] font-medium text-sand">{priceLabel}</p>
+              <h4 className="mt-2 font-serif text-[1.375rem] leading-tight lg:text-[1.75rem]">{course.title}</h4>
+              <p className="mx-auto mt-2 line-clamp-4 max-w-[18rem] text-[0.8125rem] leading-relaxed text-ivory/85 lg:max-w-[22rem] lg:text-[0.9375rem]">{course.text}</p>
+              <p className="mt-2 text-[0.75rem] font-medium text-sand lg:text-[0.8125rem]">{priceLabel}</p>
               <PrefillButton target="enroll" value={course.prefill} className={`${btn.primary} ${btn.md} mt-3`}>
                 Đăng ký khóa này
                 <ArrowRightIcon width={16} height={16} />
@@ -216,10 +216,10 @@ export default function CourseArch({ courses, center, banner, hint, priceLabel, 
         </div>
       </div>
 
-      {/* Mobile: nội dung khóa đang chọn hiện dưới vòm; desktop: gợi ý thao tác */}
-      <div className="mt-6 text-center" aria-live="polite">
+      {/* Mobile: nội dung khóa đang chọn hiện dưới vòm */}
+      <div className="text-center sm:hidden" aria-live="polite">
         {course ? (
-          <div key={course.no} className="fade-in sm:hidden">
+          <div key={course.no} className="fade-in mt-6">
             <p className="text-[0.8125rem] font-semibold tabular-nums text-olive-deep">Khóa {course.no}</p>
             <h4 className="mt-1.5 font-serif text-[1.375rem] leading-tight text-espresso">{course.title}</h4>
             <p className="mx-auto mt-2 max-w-[28rem] text-[0.9375rem] leading-relaxed text-espresso/75">{course.text}</p>
@@ -230,7 +230,6 @@ export default function CourseArch({ courses, center, banner, hint, priceLabel, 
             </PrefillButton>
           </div>
         ) : null}
-        <p className={`text-[0.8125rem] text-brown ${course ? 'hidden sm:block sm:invisible' : ''}`}>{hint}</p>
       </div>
     </div>
   )

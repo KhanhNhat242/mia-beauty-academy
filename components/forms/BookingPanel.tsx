@@ -7,6 +7,7 @@ import { site } from '@/lib/site-config'
 import { PREFILL_EVENT, type PrefillDetail } from '@/lib/prefill'
 import { btn } from '@/components/ui/styles'
 import { CheckIcon, ClockIcon, PhoneIcon, ZaloIcon } from '@/components/ui/Icons'
+import HoloCard from '@/components/ui/HoloCard'
 import BookingForm from './BookingForm'
 import EnrollForm from './EnrollForm'
 
@@ -118,49 +119,19 @@ export default function BookingPanel({ copy }: Props) {
 
       {/* Cột phải: thông tin đổi theo tab + liên hệ nhanh + ảnh */}
       <div data-reveal="up" style={{ '--reveal-delay': '120ms' } as React.CSSProperties} className="flex flex-col">
-        <div key={mode} className="fade-in">
-          <p className="text-[0.8125rem] font-medium text-brown">{info.heading}</p>
-          <ol className="mt-5 divide-y divide-beige border-y border-beige">
-            {info.steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-4 py-4">
-                <span className="grid w-6 shrink-0 text-sm font-semibold text-olive-deep tabular-nums" aria-hidden>
-                  {mode === 'beauty' ? `0${i + 1}` : <CheckIcon width={18} height={18} strokeWidth={2} />}
-                </span>
-                <span className="text-[0.9375rem] text-espresso/85">{s}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <p className="mt-5 flex items-start gap-3 text-[0.875rem] leading-relaxed text-espresso/75">
-          <ClockIcon width={18} height={18} className="mt-0.5 shrink-0 text-olive-deep" />
-          <span>
-            <span className="font-medium text-espresso">{copy.hoursLabel}: </span>
-            {copy.hoursNote}
-          </span>
-        </p>
-
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <a href={site.telHref} className={`${btn.primary} ${btn.md} px-3`}>
-            <PhoneIcon width={16} height={16} />
-            {site.phoneDisplay}
-          </a>
-          <a href={site.zaloHref} target="_blank" rel="noopener noreferrer" className={`${btn.outline} ${btn.md} px-3`}>
-            <ZaloIcon width={20} height={20} className="text-olive-deep" />
-            Nhắn Zalo
-          </a>
-        </div>
-
-        {/* Ảnh giãn theo chiều cao form → không để khoảng trống thừa */}
-        <figure className="relative mt-6 min-h-[16rem] flex-1 overflow-hidden rounded-2xl bg-cream">
-          <Image
-            key={info.image.src}
-            src={info.image.src}
-            alt={info.image.alt}
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="fade-in object-cover object-[50%_42%]"
-          />
+        {/* Ảnh giãn theo chiều cao form → không để khoảng trống thừa; không margin trên để mép trên thẳng hàng với form.
+            Hiệu ứng thẻ 3D kiểu ProfileCard (HoloCard): nghiêng theo chuột, parallax, vệt sáng, ánh foil tông thương hiệu */}
+        <figure className="relative min-h-[16rem] flex-1">
+          <HoloCard className="absolute inset-0" radius={16}>
+            <Image
+              key={info.image.src}
+              src={info.image.src}
+              alt={info.image.alt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="fade-in object-cover object-[50%_42%]"
+            />
+          </HoloCard>
         </figure>
       </div>
     </div>

@@ -57,5 +57,5 @@ export const courseOptions = [
 ] as const
 
 export const timeSlots = ['Buổi sáng', 'Buổi chiều', 'Buổi tối'] as const
-export const levelOptions = ['Người mới bắt đầu', 'Đã có nghề, muốn nâng cao'] as const
+export const levelOptions = ['Người mới bắt đầu', 'Đã có nền tảng, muốn nâng cao'] as const
 export const languageOptions = ['Tiếng Việt', 'Tiếng Anh'] as const

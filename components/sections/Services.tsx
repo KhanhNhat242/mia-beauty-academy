@@ -11,8 +11,8 @@ import ServicesWheel from './ServicesWheel'
 function ServicesFooter({ compact = false }: { compact?: boolean }) {
   const s = content.services
   return (
-    <div className={`flex border-t border-beige ${compact ? 'items-center gap-5 pt-5' : 'flex-col gap-5 pt-8 lg:flex-row lg:items-end lg:justify-between'}`}>
-      <p className={`flex gap-3 text-espresso/80 ${compact ? 'text-[0.8125rem] leading-snug' : 'max-w-[44rem] text-sm leading-relaxed lg:text-[0.9375rem]'}`}>
+    <div className={`flex border-t border-beige ${compact ? 'flex-col items-start gap-3 pt-4' : 'flex-col gap-5 pt-8 lg:flex-row lg:items-end lg:justify-between'}`}>
+      <p className={`flex gap-3 text-espresso/80 ${compact ? 'text-[0.75rem] leading-snug' : 'max-w-[44rem] text-sm leading-relaxed lg:text-[0.9375rem]'}`}>
         <InfoIcon width={18} height={18} className="mt-0.5 shrink-0 text-brown" />
         <span>
           <strong className="font-semibold text-espresso">{s.noteTitle}: </strong>
@@ -28,7 +28,7 @@ function ServicesFooter({ compact = false }: { compact?: boolean }) {
 
 /**
  * Dịch vụ (REQUIREMENTS 15.4, cập nhật 01/12/2026):
- * desktop + motion-safe → bánh xe ảnh theo cuộn (ServicesWheel); mobile / reduced-motion → danh sách xếp dọc.
+ * desktop + motion-safe → bánh xe ảnh theo cuộn (ServicesWheel: nửa bánh xe tâm ở mép trái, nội dung bên phải); mobile / reduced-motion → danh sách xếp dọc.
  * Chọn bản hiển thị bằng CSS (lg:motion-safe) → không cần JS, không lệch hydration.
  */
 export default function Services() {
@@ -37,7 +37,7 @@ export default function Services() {
   return (
     <section id="dich-vu" aria-labelledby="services-title" className="bg-ivory">
       <div className="hidden lg:motion-safe:block">
-        <ServicesWheel items={items} heading={{ index: '02', eyebrow: s.eyebrow, title: s.title }} footer={<ServicesFooter compact />} />
+        <ServicesWheel items={items} heading={{ index: '02', eyebrow: s.eyebrow, title: s.title, lead: s.lead }} />
       </div>
 
       <div className="container-mia py-[4.5rem] lg:py-30 lg:motion-safe:hidden">

@@ -30,6 +30,7 @@ export const messages = {
   courseRequired: 'Vui lòng chọn khóa học',
   levelRequired: 'Vui lòng chọn trình độ hiện tại',
   noteMax: `Ghi chú tối đa ${NOTE_MAX} ký tự`,
+  consentRequired: 'Bạn vui lòng tick xác nhận để gửi yêu cầu.',
   generic: 'Thông tin chưa hợp lệ, vui lòng kiểm tra lại.',
 } as const
 
@@ -40,6 +41,7 @@ export type BookingInput = {
   date: string // YYYY-MM-DD
   slot: string
   note?: string
+  consent: boolean
 }
 
 export type EnrollInput = {
@@ -50,18 +52,20 @@ export type EnrollInput = {
   language?: string
   studyTime?: string
   note?: string
+  consent: boolean
 }
 
 export type FieldErrors = Partial<Record<string, string>>
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
-function checkCommon(name: string, phone: string, note: string, errors: FieldErrors) {
+function checkCommon(name: string, phone: string, note: string, consent: boolean, errors: FieldErrors) {
   if (!name) errors.name = messages.nameRequired
   else if (name.length < NAME_MIN || name.length > NAME_MAX) errors.name = messages.nameLength
   if (!phone) errors.phone = messages.phoneRequired
   else if (!PHONE_REGEX.test(normalizePhone(phone))) errors.phone = messages.phoneInvalid
   if (note.length > NOTE_MAX) errors.note = messages.noteMax
+  if (!consent) errors.consent = messages.consentRequired
 }
 
 /** `today` dạng YYYY-MM-DD theo giờ Việt Nam, truyền vào để hàm thuần (dễ test). */
@@ -73,9 +77,10 @@ export function validateBooking(input: Record<string, unknown>, today: string) {
     date: str(input.date),
     slot: str(input.slot),
     note: str(input.note),
+    consent: input.consent === true,
   }
   const errors: FieldErrors = {}
-  checkCommon(data.name, data.phone, data.note ?? '', errors)
+  checkCommon(data.name, data.phone, data.note ?? '', data.consent, errors)
   if (!(bookingServices as readonly string[]).includes(data.service)) errors.service = messages.serviceRequired
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date)) errors.date = messages.dateRequired
   else if (data.date < today) errors.date = messages.datePast
@@ -92,9 +97,10 @@ export function validateEnroll(input: Record<string, unknown>) {
     language: str(input.language),
     studyTime: str(input.studyTime),
     note: str(input.note),
+    consent: input.consent === true,
   }
   const errors: FieldErrors = {}
-  checkCommon(data.name, data.phone, data.note ?? '', errors)
+  checkCommon(data.name, data.phone, data.note ?? '', data.consent, errors)
   if (!(courseOptions as readonly string[]).includes(data.course)) errors.course = messages.courseRequired
   if (!(levelOptions as readonly string[]).includes(data.level)) errors.level = messages.levelRequired
   if (data.language && !(languageOptions as readonly string[]).includes(data.language)) errors.language = messages.generic

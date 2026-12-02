@@ -61,7 +61,10 @@ const raw = {
         cta: 'Đặt dịch vụ này',
         target: 'booking',
         prefill: 'Nối mi thiết kế theo yêu cầu',
-        image: I('services/noi-mi', 1324, 1766, 'Cận cảnh hàng mi nối kiểu thiết kế tại MIA'),
+        // Cắt từ hàng giữa ảnh thư viện 10 — dải mắt nằm ngang vừa lát quạt 90° của bánh xe dịch vụ
+        image: I('services/noi-mi-can-canh', 1600, 1600, 'Cận cảnh đôi mắt với hàng mi nối dày, cong tại MIA'),
+        // Ảnh bánh xe (ô quạt dọc ở vị trí 9 giờ → ảnh dọc, chủ thể giữa): ảnh thư viện 29
+        wheelImage: { src: '/images/site/services/banh-xe-noi-mi.webp', position: '50% 30%' },
       },
       {
         id: 'uon-mi',
@@ -72,7 +75,10 @@ const raw = {
         cta: 'Đặt dịch vụ này',
         target: 'booking',
         prefill: 'Uốn mi',
-        image: I('services/uon-mi-phu-den', 1400, 1400, 'Hàng mi trước và sau khi uốn mi, phủ đen mi'),
+        // Cắt từ hàng giữa ảnh thư viện 57 (Lash lift and tint)
+        image: I('services/uon-mi-lash-lift-tint', 1600, 1600, 'Cận cảnh đôi mắt sau khi uốn mi và phủ đen mi'),
+        // Ảnh bánh xe (ô quạt dọc ở vị trí 9 giờ → ảnh dọc, chủ thể giữa): ảnh thư viện 86 (Lash lift & tint)
+        wheelImage: { src: '/images/site/services/banh-xe-uon-mi.webp', position: '50% 100%' },
       },
       {
         id: 'chan-may',
@@ -83,7 +89,10 @@ const raw = {
         cta: 'Đặt dịch vụ này',
         target: 'booking',
         prefill: 'Định hình, cán chỉnh chân mày (Brow Lamination)',
-        image: I('services/chan-may-brow-lamination', 1400, 1858, 'Chân mày trước và sau Brow Lamination do học viên MIA thực hiện'),
+        // Cắt từ hàng giữa ảnh thư viện 15 (Brow lamination | Messy silky lash)
+        image: I('services/chan-may-brow-lamination-can-canh', 1600, 1600, 'Cận cảnh chân mày sau Brow Lamination, sợi mày vào nếp gọn gàng'),
+        // Ảnh bánh xe (ô quạt dọc ở vị trí 9 giờ → ảnh dọc, chủ thể giữa): ảnh thư viện 84 (lash & brow lamination)
+        wheelImage: { src: '/images/site/services/banh-xe-chan-may.webp', position: '50% 100%' },
       },
       {
         id: 'dao-tao',
@@ -95,6 +104,8 @@ const raw = {
         target: 'enroll',
         prefill: 'Cần tư vấn lộ trình',
         image: I('services/dao-tao-nghe', 1400, 1867, 'Giảng viên MIA đứng lớp hướng dẫn học viên'),
+        // Ảnh bánh xe (ô quạt dọc ở vị trí 9 giờ → ảnh dọc, chủ thể giữa): giảng viên đứng bảng
+        wheelImage: { src: '/images/site/why/giang-vien-dung-bang.webp', position: '50% 50%' },
       },
       {
         id: 'dung-cu',
@@ -106,6 +117,8 @@ const raw = {
         target: 'zalo',
         prefill: '',
         image: I('services/dung-cu-mi-nail', 1400, 1867, 'Giỏ cọ chải mi và dụng cụ ngành mi tại MIA'),
+        // Ảnh bánh xe (ô quạt dọc ở vị trí 9 giờ → ảnh dọc, chủ thể giữa): giỏ cọ chải mi
+        wheelImage: { src: '/images/site/services/dung-cu-mi-nail.webp', position: '50% 50%' },
       },
     ],
     cta: 'Đặt lịch',
@@ -120,17 +133,8 @@ const raw = {
     title: 'Học nghề mi & chân mày',
     titleAccent: 'bài bản cùng MIA',
     lead: 'Lộ trình dành cho người mới bắt đầu và kỹ thuật viên muốn nâng cao tay nghề, học bằng tiếng Việt hoặc tiếng Anh.',
-    // Storytelling: lộ trình học (REQUIREMENTS 4, 6 — không thêm thời lượng/số liệu)
-    journeyLabel: 'Lộ trình học tại MIA',
     journeyImage: I('gallery/giang-vien-kem-hoc-vien', 1400, 1867, 'Giảng viên MIA kèm học viên thực hành trên mẫu thật'),
-    journey: [
-      { title: 'Người mới bắt đầu', text: 'Làm quen kỹ thuật nối mi, uốn mi và chân mày, học bằng tiếng Việt hoặc tiếng Anh.' },
-      { title: 'Thực hành mẫu thật', text: 'Thực hành trực tiếp trên mẫu thật trong lớp học quy mô nhỏ, giảng viên theo sát.' },
-      { title: 'Nâng cao tay nghề', text: 'Dành cho kỹ thuật viên đã có nghề muốn hoàn thiện kỹ thuật, tự tin phục vụ khách.' },
-    ],
     coursesLabel: 'Các khóa học',
-    coursesBanner: { title: 'Khóa học tại MIA', sub: 'MIA Academy' },
-    coursesHint: 'Rê chuột hoặc chạm vào từng ô ảnh để xem chi tiết khóa học.',
     courses: [
       {
         no: '01',
@@ -154,7 +158,7 @@ const raw = {
         image: I('services/chan-may-brow-lamination', 1400, 1858, 'Chân mày trước và sau Brow Lamination do học viên MIA thực hiện'),
       },
     ],
-    priceLabel: 'Liên hệ để nhận học phí',
+    priceLabel: 'Liên hệ để nhận thông tin học phí',
     cta: 'Đăng ký học',
     // TODO(content): thời lượng, lịch khai giảng từng khóa — chờ khách (Q7)
     note: 'Thời lượng, lịch khai giảng và học phí sẽ được MIA tư vấn trực tiếp theo nhu cầu của bạn.',
@@ -189,10 +193,12 @@ const raw = {
         no: '03',
         title: 'Song ngữ Việt – Anh',
         text: 'Chương trình đào tạo bằng tiếng Việt và tiếng Anh, phù hợp cả học viên quốc tế.',
-        image: I('gallery/hoc-vien-quoc-te', 1290, 1720, 'Học viên quốc tế tham gia khóa học tại MIA'),
+        // Cắt từ ô trên-phải của ảnh ghép gallery/hoc-vien-quoc-te — ảnh ghép bị cắt hình thoi mất chủ thể
+        image: I('why/hoc-vien-quoc-te-thuc-hanh', 630, 735, 'Học viên quốc tế trao đổi cùng người hướng dẫn trong buổi thực hành tại MIA'),
       },
     ],
-    image: I('why/giang-vien-dung-bang', 1400, 1867, 'Giảng viên MIA đứng bảng giảng bài trong lớp học'),
+    // Bản cắt 1:2 (độ phân giải gốc) từ ảnh thư viện 133 — giảng viên nằm ở phần đáy của tam giác lộ ra
+    image: I('why/giang-vien-giang-slide', 1100, 2200, 'Giảng viên MIA giảng bài bên slide kỹ thuật gắn mi bằng tiếng Anh'),
     cta: 'Đăng ký học',
   },
 
@@ -200,7 +206,6 @@ const raw = {
     eyebrow: 'Thư viện',
     title: 'Khoảnh khắc thật tại MIA',
     more: 'Xem thêm',
-    less: 'Thu gọn',
   },
 
   booking: {

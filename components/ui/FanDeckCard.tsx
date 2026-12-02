@@ -4,18 +4,18 @@
  * Fan Deck — chuyển thể từ component "fan-deck-card" người dùng cung cấp (copy mã nguồn, không thêm thư viện).
  * Lúc nghỉ: xấp ảnh xếp chồng, ảnh trên cùng lộ ra. Rê chuột / focus: xòe thành hình quạt, ảnh đang trỏ nhấc lên.
  * Bấm ảnh bên dưới → nhấc khỏi xấp rồi đặt lên trên cùng; bấm ảnh trên cùng → `onOpen` (mở lightbox).
- * Vuốt, phím mũi tên hoặc nút ← → để chuyển ảnh. Tôn trọng `prefers-reduced-motion`.
+ * Vuốt hoặc phím mũi tên để chuyển ảnh (không có thanh điều khiển / chữ dưới thẻ — mô tả chỉ hiện trong lightbox).
+ * Tôn trọng `prefers-reduced-motion`.
  * Màu lấy từ token `@theme` (xem FanDeckCard.css), bỏ `tint`/`theme` hex lẻ của bản gốc.
  */
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
-import { ArrowLeftIcon, ArrowRightIcon } from '@/components/ui/Icons'
 import './FanDeckCard.css'
 
 export type DeckCard = {
   id: string
+  /** Chỉ dùng cho aria-label / thông báo trình đọc màn hình — không hiển thị dưới thẻ */
   title: string
-  meta?: string
   art: ReactNode
 }
 
@@ -139,27 +139,15 @@ export default function FanDeckCard({ cards, label, onOpen, className = '' }: Pr
               <span className="fd__art" aria-hidden>
                 {c.art}
               </span>
-              <span className="fd__body">
-                {c.meta && <span className="fd__meta">{c.meta}</span>}
-                <span className="fd__title">{c.title}</span>
-              </span>
             </button>
           )
         })}
       </div>
 
-      <div className="fd__ctl">
-        <button type="button" onClick={() => deal(-1)} aria-label="Ảnh trước">
-          <ArrowLeftIcon width={18} height={18} />
-        </button>
-        <span aria-live="polite" className="tabular-nums">
-          <span className="sr-only">{top?.title} · </span>
-          {topIndex} / {n}
-        </span>
-        <button type="button" onClick={() => deal(1)} aria-label="Ảnh tiếp theo">
-          <ArrowRightIcon width={18} height={18} />
-        </button>
-      </div>
+      {/* Chỉ cho trình đọc màn hình: thông báo ảnh trên cùng khi chuyển ảnh */}
+      <span aria-live="polite" className="sr-only">
+        {top?.title} · {topIndex} / {n}
+      </span>
     </div>
   )
 }

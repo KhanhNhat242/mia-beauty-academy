@@ -6,9 +6,9 @@ import dayjs, { type Dayjs } from 'dayjs'
 import { submitBooking } from '@/app/actions/forms'
 import { bookingServices, timeSlots } from '@/lib/site-config'
 import { messages, NOTE_MAX } from '@/lib/validation'
-import { formNote, rules, SuccessPanel, usePrefill } from './formShared'
+import { ConsentField, rules, SuccessPanel, usePrefill } from './formShared'
 
-type Values = { name: string; phone: string; service: string; date: Dayjs; slot: string; note?: string }
+type Values = { name: string; phone: string; service: string; date: Dayjs; slot: string; note?: string; consent?: boolean }
 
 export default function BookingForm({ successMessage }: { successMessage: string }) {
   const [form] = Form.useForm<Values>()
@@ -78,10 +78,11 @@ export default function BookingForm({ successMessage }: { successMessage: string
         <Input.TextArea rows={3} maxLength={NOTE_MAX} showCount placeholder="Kiểu mi mong muốn, tình trạng mi hiện tại..." />
       </Form.Item>
 
+      <ConsentField purpose="liên hệ xác nhận lịch" />
+
       {error && <Alert type="error" title={error} showIcon className="mb-5" />}
 
-      <div className="flex flex-col-reverse gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.8125rem] leading-relaxed text-espresso/75">{formNote}</p>
+      <div className="flex pt-1 sm:justify-end">
         <Button type="primary" htmlType="submit" size="large" shape="round" loading={loading} className="h-13 px-8 font-medium">
           Gửi yêu cầu đặt lịch
         </Button>

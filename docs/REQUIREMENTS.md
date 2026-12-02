@@ -134,7 +134,7 @@ Link: https://docs.google.com/document/d/1cu6tJCtXqvzdg8MkVVzo37ALUiK0fw0rUOyxOa
 - **Chính sách dịch vụ:** Khách hàng liên hệ trực tiếp để được tư vấn kiểu mi, chọn dịch vụ phù hợp. Học viên liên hệ để tìm hiểu chương trình học, thời gian và học phí.
 - **Lưu ý (bắt buộc hiển thị gần khu vực dịch vụ/khóa học):** Giá dịch vụ và học phí có thể thay đổi tùy từng thời điểm. Khách hàng và học viên nên liên hệ trực tiếp để nhận thông tin chi tiết.
 
-→ Trên web hiển thị **"Liên hệ để nhận báo giá"** / **"Liên hệ để nhận học phí"**, không hiển thị con số.
+→ Trên web hiển thị **"Liên hệ để nhận báo giá"** / **"Liên hệ để nhận học phí"** (khối khóa học dùng "Liên hệ để nhận thông tin học phí"), không hiển thị con số.
 
 ### 7.3 Địa chỉ & liên hệ
 - Địa chỉ tham khảo: 4/4 Trần Khắc Chân, Phường Tân Định, TP. Hồ Chí Minh.
@@ -297,6 +297,28 @@ Vì khách ghi "Không biết" ở mục điều cần tránh, áp dụng mặc 
 | 01/12/2026 | Vì sao chọn MIA: rút còn 3 lý do (USP 1–3), bố cục cụm ảnh hình thoi theo ảnh mẫu; ảnh nhỏ đen trắng, hover lý do thì ảnh tương ứng về màu gốc; bỏ Bento | Yêu cầu người dùng |
 | 01/12/2026 | Đào tạo: phần tiêu đề + lộ trình làm lại thành khối chia đôi (trái espresso, phải 3 thẻ chặng + vòng tròn ảnh) theo ảnh mẫu, thay infographic đường cong | Yêu cầu người dùng |
 | 01/12/2026 | Thư viện, tab Video: ô cao hơn (9:16) + xem trước 5 giây khi hover | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ, bản mobile: mỗi dịch vụ chỉ còn ảnh + số thứ tự + tên + mô tả (bỏ tag, nút và nhãn giá; chân section vẫn có lưu ý giá + nút "Đặt lịch") | Yêu cầu người dùng |
+| 02/12/2026 | Header: khi mở menu mobile/tablet thì ẩn 2 nút "Đặt lịch" / "Đăng ký học" trên dòng logo (menu đã có 2 nút riêng) | Yêu cầu người dùng |
+| 02/12/2026 | Thư viện, tab "Tất cả": nút "Xem thêm (n)" mở lightbox tại ảnh thứ 8 để xem tiếp bằng ← → (bỏ kiểu bung thêm cụm ảnh và nút "Thu gọn") | Yêu cầu người dùng |
+| 02/12/2026 | Hero: desktop cao bằng màn hình nhưng tối đa 60rem (960px) để màn hình lớn không kéo Hero dài thêm | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ: đảo bên — bánh xe sang phải (tâm ở mép phải, ô đang xem ở vị trí 9 giờ, quay theo chiều kim đồng hồ), cột nội dung sang trái | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ: làm lại theo mã bố cục mẫu — nửa bánh xe 5 ô quạt (tâm ở mép trái) + cột nội dung bên phải (tiêu đề, dịch vụ đang xem, thanh tiến độ); giữ hành vi cuộn nhẹ là chuyển dịch vụ; ảnh dọc riêng cho bánh xe | Yêu cầu người dùng |
+| 02/12/2026 | Đặt lịch: ảnh minh họa bên phải áp hiệu ứng ProfileCard (React Bits) — nghiêng 3D, parallax, glare, foil tông olive/sand; bỏ footer/nút Contact và thư viện @hugeicons | Yêu cầu người dùng |
+| 02/12/2026 | Đào tạo: bỏ cụm vòm 3 ô ảnh khóa học phía dưới; 3 thẻ "Chặng" bên phải khối chia đôi thay bằng nội dung 3 khóa học (tên, mô tả, nhãn học phí, nút "Đăng ký khóa này") | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ: bánh xe theo đúng tỉ lệ ảnh mẫu — lát 90°, tâm trên mép trên 0.157R → 1 lát chính + ~nửa lát mỗi bên; cuộn nhẹ (≈12% quãng) là bánh xe tự quay hẳn sang dịch vụ kế; ảnh 3 dịch vụ đầu thay bằng dải mắt cắt từ ảnh thư viện 10 / 57 / 15 | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ: phóng to lát ảnh bánh xe (lát 60°, bán kính tới 96% chiều cao khung nhìn / 50vw); lát phụ làm mờ nhẹ (blur), lát đang chọn giữ màu gốc | Yêu cầu người dùng |
+| 02/12/2026 | Dịch vụ: làm lại bánh xe theo ảnh mẫu — tâm ở giữa mép trên, lát ảnh xếp vòng phía dưới, nội dung trong đĩa tròn ở tâm; cuộn thì bánh xe quay từ phải sang trái và đổi dịch vụ | Yêu cầu người dùng |
+| 02/12/2026 | Checkbox đồng ý ở 2 form: rút gọn còn "Tôi đồng ý để MIA liên hệ {xác nhận lịch / tư vấn khóa học}; thông tin được bảo mật." để không xuống dòng | Yêu cầu người dùng |
+| 02/12/2026 | Form Tuyển học viên, trường "Trình độ hiện tại": đổi lựa chọn "Đã có nghề, muốn nâng cao" thành "Đã có nền tảng, muốn nâng cao" (bản rút gọn của "Đã có kiến thức cơ bản, muốn nâng cao trình độ") | Yêu cầu người dùng |
+| 02/12/2026 | Form Đặt lịch + Tuyển học viên: thêm checkbox xác nhận đồng ý cung cấp thông tin (bắt buộc, validate client + server), bỏ dòng ghi chú "Thông tin của bạn chỉ dùng để MIA liên hệ tư vấn." vì trùng ý | Yêu cầu người dùng |
+| 02/12/2026 | Footer: bỏ dòng khu vực "TP. Hồ Chí Minh" ở chân; dòng bản quyền căn giữa | Yêu cầu người dùng |
+| 02/12/2026 | Footer: mục "Khám phá" chia 2 cột trên desktop (≥ 1024px), cột logo/mô tả thu từ 5 về 4/12 để nhường chỗ | Yêu cầu người dùng |
+| 02/12/2026 | Thư viện, 4 tab phân loại (fan deck): bỏ thanh điều khiển ← n/N → và chữ mô tả dưới mỗi ảnh; mô tả chỉ hiện trong lightbox khi bấm mở ảnh (vẫn chuyển ảnh bằng vuốt/bấm ảnh/phím mũi tên) | Yêu cầu người dùng |
+| 02/12/2026 | Vì sao chọn MIA: ảnh lớn mép phải chỉ phủ phần tam giác lộ ra, dùng bản cắt độ phân giải cao `why/giang-vien-giang-slide.webp` (ảnh thư viện 133, giảng viên đứng giảng cạnh slide tiếng Anh) để ảnh nét và giảng viên nằm giữa khung | Yêu cầu người dùng |
+| 02/12/2026 | Vì sao chọn MIA, lý do "Song ngữ Việt – Anh": đổi ảnh minh họa sang `why/hoc-vien-quoc-te-thuc-hanh.webp` (cắt từ ô trên-phải ảnh ghép học viên quốc tế) để khung hình thoi giữ được chủ thể | Yêu cầu người dùng |
+| 02/12/2026 | Vì sao chọn MIA: ảnh lớn ngoài cùng thành hình mũi tên trọn vẹn (hai cạnh chéo chạm mép phải), không còn bị cắt ngang ở đỉnh/đáy | Yêu cầu người dùng |
+| 02/12/2026 | Đào tạo, các khóa học: bỏ dòng gợi ý "Rê chuột hoặc chạm…"; nhãn học phí đổi thành "Liên hệ để nhận thông tin học phí"; vòm ảnh desktop rộng hơn (tới 54rem, giới hạn theo chiều cao màn hình) | Yêu cầu người dùng |
+| 02/12/2026 | Giới thiệu: 2 ảnh bên trái nổi bồng bềnh (ảnh nền nhấp nhô dọc, chữ ivory đứng yên; ảnh học viên lệch pha). Đào tạo: bỏ nhấn mặc định thẻ chặng 2 (chỉ nhấn khi hover); cột trái khối chia đôi rộng hơn, tiêu đề không bị vòng tròn ảnh đè | Yêu cầu người dùng |
 
 ---
 
@@ -330,6 +352,7 @@ Vì khách ghi "Không biết" ở mục điều cần tránh, áp dụng mặc 
 | Ngày mong muốn | ✔ | Không chọn ngày quá khứ |
 | Khung giờ mong muốn | ✔ | Sáng / Chiều / Tối (vì giờ mở cửa chưa xác minh) |
 | Ghi chú | ✖ | ≤ 500 ký tự |
+| Xác nhận đồng ý | ✔ | Checkbox: "Tôi đồng ý để MIA liên hệ xác nhận lịch; thông tin được bảo mật." (rút gọn 02/12/2026 để vừa 1 dòng) — chưa tick → "Bạn vui lòng tick xác nhận để gửi yêu cầu." |
 
 Thông báo sau khi gửi: *"MIA Beauty & Academy đã nhận yêu cầu. Chúng tôi sẽ liên hệ để xác nhận lịch hẹn."*
 
@@ -340,10 +363,11 @@ Thông báo sau khi gửi: *"MIA Beauty & Academy đã nhận yêu cầu. Chúng
 | Họ và tên | ✔ | 2–60 ký tự |
 | Số điện thoại / Zalo | ✔ | Như trên |
 | Khóa học quan tâm | ✔ | Select — danh sách chuẩn mục 5 |
-| Trình độ hiện tại | ✔ | Người mới bắt đầu / Đã có nghề, muốn nâng cao |
+| Trình độ hiện tại | ✔ | Người mới bắt đầu / Đã có nền tảng, muốn nâng cao |
 | Ngôn ngữ học | ✖ | Tiếng Việt / Tiếng Anh |
 | Thời gian có thể học | ✖ | Text ngắn |
 | Ghi chú | ✖ | ≤ 500 ký tự |
+| Xác nhận đồng ý | ✔ | Checkbox như form A: "Tôi đồng ý để MIA liên hệ tư vấn khóa học; thông tin được bảo mật." |
 
 Thông báo sau khi gửi: *"Cảm ơn bạn đã quan tâm! MIA Beauty & Academy sẽ liên hệ tư vấn lộ trình và học phí."*
 
@@ -402,7 +426,7 @@ Thông báo sau khi gửi: *"Cảm ơn bạn đã quan tâm! MIA Beauty & Academ
 ### 15.3 Bảng section
 | # | Section | Tiêu đề | Nội dung | Padding PC / Mobile | Nền |
 |---|---|---|---|---|---|
-| 1 | Hero `#trang-chu` | 8–12 từ | 22–30 từ | vừa 1 màn hình | ivory |
+| 1 | Hero `#trang-chu` | 8–12 từ | 22–30 từ | vừa 1 màn hình, tối đa 60rem trên desktop lớn | ivory |
 | 2 | Giới thiệu `#gioi-thieu` | 5–8 từ | 55–70 từ | 112 / 64 | cream |
 | 3 | Dịch vụ `#dich-vu` | 5–8 từ | 15–22 từ/thẻ + lưu ý giá | 120 / 72 | ivory |
 | 4 | Đào tạo `#dao-tao` | 6–10 từ | 18–25 từ/khóa + lưu ý | 120 / 72 | olive-mist |
@@ -416,8 +440,8 @@ Thông báo sau khi gửi: *"Cảm ơn bạn đã quan tâm! MIA Beauty & Academ
 - **Header sticky**: logo trái · menu anchor giữa · nút "Đặt lịch" (olive-deep, chữ trắng) + "Đăng ký học" (viền brown, chữ espresso) bên phải. Nút nổi góc phải dưới: Gọi điện + Zalo.
 - **Hero** (cập nhật 01/12/2026, theo ảnh tham khảo người dùng gửi): chia đôi full-bleed. Nửa trái nền `olive-soft`, chữ espresso: khối chữ nhỏ trên cùng (thông điệp + mô tả), tên thương hiệu "MIA" nhỏ, rồi tên lớn xếp dòng "Beauty / & Academy" (h1 = "MIA Beauty & Academy") ở đáy, 2 CTA "Đặt lịch làm đẹp" (nền đặc) / "Đăng ký học" (viền). Nửa phải: ảnh lớp học thực tế phủ kín. Ảnh sản phẩm (hộp kẹp bấm mi) cao ≈ 72% chiều cao hero, căn giữa chiều dọc (desktop), tâm đặt đúng đường ranh giữa hai nửa; hiệu ứng bồng bềnh như nổi trên mặt nước (`.water-float`) và trôi nhẹ theo con trỏ chuột trong phạm vi hero (chỉ chuột thật; tắt khi `prefers-reduced-motion`). Mobile: khối chữ trên, ảnh dưới, sản phẩm đứng ở đáy ảnh, lệch trái.
 - **Giới thiệu** (cập nhật 01/12/2026): tiêu đề serif rất lớn "Về MIA" đè lên ảnh nền dạng vòm đáy (phần chữ trên ảnh màu ivory); ảnh học viên phía trước lệch xuống, bo góc dưới phải; cột phải: câu dẫn "Làm đẹp chỉn chu, đào tạo tận tâm" + 2 đoạn văn + 2 mốc + link.
-- **Dịch vụ** (cập nhật 01/12/2026, theo ảnh tham khảo người dùng gửi): desktop — section cao nhiều màn hình, khung nhìn ghim (sticky). Bên phải là "bánh xe" ảnh: vòng tròn lớn tâm ngoài mép phải, chia lát hình quạt ngăn bởi khe ivory, ảnh luôn đứng thẳng; cuộn trong section thì bánh xe quay, ảnh dịch vụ kế tiếp đi từ dưới lên. Bên trái hiển thị nội dung dịch vụ đang ở giữa bánh xe (số thứ tự, tên, mô tả, tag dạng dòng tính năng có icon, nhãn "Liên hệ để nhận báo giá/học phí", nút theo 9.6), đổi theo bánh xe kèm hiệu ứng; dãy số 01–05 bấm để nhảy tới. Chân khung: lưu ý giá + nút đặc "Đặt lịch". Mobile / `prefers-reduced-motion`: danh sách xếp dọc (ảnh + nội dung), không quay.
-- **Đào tạo** (cập nhật 01/12/2026, theo ảnh mẫu người dùng gửi): khối giới thiệu chia đôi full-bleed — trái nền espresso (nhãn "03 MIA Academy", tiêu đề 2 dòng với dòng 2 màu olive-soft, đoạn dẫn); phải nền olive-mist: 3 thẻ chặng lộ trình (icon + "Chặng 0x" + tên + mô tả) xếp dọc, vòng tròn ảnh giảng viên kèm học viên đè lên đường ranh (desktop); thẻ chặng 2 nhấn mặc định (nền olive-soft, vươn ra phải), hover thẻ nào nhấn thẻ đó; mobile xếp dọc, ẩn vòng tròn; tôn trọng reduced-motion; **các khóa học** (cập nhật 01/12/2026, theo poster tham khảo): ảnh lớp học tròn ở giữa (tạm dùng ảnh 136 — TODO(asset): ảnh người tách nền nếu khách có), vòm 3 ô ảnh hình quạt phía trên = 3 khóa, dải băng "Khóa học tại MIA" ở chân; hover/focus/chạm một ô → tên khóa, mô tả, "Liên hệ để nhận học phí" và nút "Đăng ký khóa này" hiện đè lên ảnh giữa (mobile: hiện dưới vòm); bàn phím theo mẫu tablist + 3 khóa + nhãn "Liên hệ để nhận học phí" | ảnh 136 + video lớp học (tắt tiếng, chỉ phát khi trong màn hình, tôn trọng reduced-motion); kết thúc bằng nút viền "Đăng ký học".
+- **Dịch vụ** (cập nhật 02/12/2026, theo mã bố cục mẫu người dùng gửi): desktop — section cao nhiều màn hình, khung nhìn ghim (sticky). Phải: **nửa bánh xe** ảnh, tâm đặt sát mép phải màn hình (chỉ lộ nửa trái — đảo bên 02/12/2026); mỗi dịch vụ 1 ô quạt vành khuyên 72° (không lặp ảnh), ảnh luôn đứng thẳng, ô ở vị trí 9 giờ là dịch vụ đang xem (nét), các ô khác làm mờ nhẹ; trong nửa vòng tròn trống: số thứ tự "01 / 05". Trái: nhãn "02 Dịch vụ", tiêu đề, đoạn dẫn, rồi tên + mô tả + nút theo 9.6 + nhãn "Liên hệ để nhận báo giá/học phí" của dịch vụ đang xem và thanh tiến độ. Cuộn nhẹ (≈12% quãng) là bánh xe tự quay hẳn sang dịch vụ kế (ô kế tiếp đi từ dưới lên). Ảnh bánh xe là ảnh dọc riêng (`wheelImage`, chủ thể ở giữa). Mobile / `prefers-reduced-motion`: danh sách xếp dọc (ảnh + số thứ tự, tên, mô tả; không tag/nút/nhãn giá ở từng dịch vụ), chân danh sách có lưu ý giá + "Đặt lịch", không quay.
+- **Đào tạo** (cập nhật 02/12/2026): khối chia đôi full-bleed — trái nền espresso (nhãn "03 MIA Academy", tiêu đề 2 dòng với dòng 2 màu olive-soft, đoạn dẫn); phải nền olive-mist: **3 thẻ khóa học** xếp dọc (icon + "Khóa 0x" + tên khóa + mô tả + nhãn "Liên hệ để nhận thông tin học phí" + nút viền "Đăng ký khóa này" điền sẵn khóa vào form Tuyển học viên), vòng tròn ảnh giảng viên kèm học viên đè lên đường ranh (desktop); mặc định không thẻ nào được nhấn, hover thẻ nào thì thẻ đó mới nhấn (nền olive-soft, vươn ra phải); cột trái rộng bằng cột phải và chừa lề phải đủ nửa vòng tròn để tiêu đề không bị đè; mobile xếp dọc, ẩn vòng tròn; tôn trọng reduced-motion. Bỏ thẻ "Chặng" lộ trình và cụm vòm 3 ô ảnh khóa học phía dưới (02/12/2026).
 - **Vì sao** (cập nhật 01/12/2026, theo ảnh mẫu người dùng gửi): rút gọn còn **3 lý do** (USP 1–3: từ 2015 · làm đẹp kết hợp đào tạo · song ngữ Việt–Anh; USP 4–5 đã nêu ở Đào tạo). Trái: 3 lý do xếp so le, icon trong ô hình thoi viền mảnh. Phải: cụm 3 ảnh hình thoi bo góc (mỗi ảnh ứng với 1 lý do) + 1 ảnh hình thoi lớn (ảnh 137) bị mép phải màn hình cắt thành dạng tam giác. Mặc định 3 ảnh nhỏ đen trắng, hover lý do nào thì ảnh tương ứng về màu gốc; ảnh lớn luôn giữ màu gốc. Kết thúc bằng nút viền "Đăng ký học".
-- **Thư viện** (cập nhật 01/12/2026): tiêu đề section + thanh tab căn giữa, không có đoạn dẫn. Tab "Tất cả": cụm 7 ô hình thoi theo ảnh mẫu (ô lớn giữa, mỗi bên 2 ô vừa + 1 ô nhỏ), hiển thị 1 cụm đầu; "Xem thêm" mở thêm các cụm, phần lẻ < 7 ảnh xếp 1 hàng lưới. Tab "Video": lưới ô dọc tỉ lệ 9:16, hover (chuột) phát xem trước 5 giây đầu (tắt tiếng, có thanh tiến trình, chỉ tải video khi hover, bỏ qua khi reduced-motion), bấm mở lightbox. Các tab Nối mi & Chân mày / Trước-Sau / Lớp học: hiệu ứng **bộ bài xòe (Fan Deck)** — lúc nghỉ ảnh xếp chồng, rê chuột/focus thì xòe thành hình quạt, ảnh đang trỏ nhấc lên; bấm ảnh bên dưới để đưa lên trên cùng, bấm ảnh trên cùng để mở lightbox; vuốt / phím mũi tên / nút ← → để chuyển ảnh; tắt chuyển động khi `prefers-reduced-motion`. Video tắt tiếng mặc định, có poster.
-- **1 section Đặt lịch & Đăng ký học** (ivory): tab chuyển "Đặt lịch làm đẹp" / "Đăng ký khóa học" ngay đầu form; cột phải đổi theo tab (quy trình hoặc lợi ích khóa học, ảnh 167/41) + nút Gọi/Zalo + lưu ý giờ hẹn. Link tới `#tuyen-hoc-vien` và nút "Đăng ký khóa này" tự chuyển sang tab khóa học. Sau đó là **Liên hệ** (cream) (địa chỉ tham khảo, lưu ý giờ, bản đồ nhúng).
+- **Thư viện** (cập nhật 01/12/2026): tiêu đề section + thanh tab căn giữa, không có đoạn dẫn. Tab "Tất cả": cụm 7 ô hình thoi theo ảnh mẫu (ô lớn giữa, mỗi bên 2 ô vừa + 1 ô nhỏ), hiển thị 1 cụm đầu; "Xem thêm (n)" mở lightbox tại ảnh thứ 8 để xem tiếp bằng ← → (cập nhật 02/12/2026); nếu tổng ảnh < 7 thì xếp 1 hàng lưới. Tab "Video": lưới ô dọc tỉ lệ 9:16, hover (chuột) phát xem trước 5 giây đầu (tắt tiếng, có thanh tiến trình, chỉ tải video khi hover, bỏ qua khi reduced-motion), bấm mở lightbox. Các tab Nối mi & Chân mày / Trước-Sau / Lớp học: hiệu ứng **bộ bài xòe (Fan Deck)** — lúc nghỉ ảnh xếp chồng, rê chuột/focus thì xòe thành hình quạt, ảnh đang trỏ nhấc lên; bấm ảnh bên dưới để đưa lên trên cùng, bấm ảnh trên cùng để mở lightbox; vuốt / phím mũi tên để chuyển ảnh (không có thanh ← n/N → và không có chữ dưới thẻ — mô tả chỉ hiện trong lightbox, cập nhật 02/12/2026); tắt chuyển động khi `prefers-reduced-motion`. Video tắt tiếng mặc định, có poster.
+- **1 section Đặt lịch & Đăng ký học** (ivory): tab chuyển "Đặt lịch làm đẹp" / "Đăng ký khóa học" ngay đầu form; cột phải là ảnh minh họa đổi theo tab, mép trên/dưới thẳng hàng với khung form; ảnh có hiệu ứng thẻ 3D kiểu ProfileCard (React Bits, chép mã nguồn — không thêm thư viện): nghiêng theo chuột, ảnh trượt parallax, vệt sáng + ánh foil tông màu thương hiệu, "bắt sáng" 1 lần khi cuộn tới; tắt nghiêng/parallax khi `prefers-reduced-motion` (cập nhật 02/12/2026). Link tới `#tuyen-hoc-vien` và nút "Đăng ký khóa này" tự chuyển sang tab khóa học. Sau đó là **Liên hệ** (cream) (địa chỉ tham khảo, lưu ý giờ, bản đồ nhúng).

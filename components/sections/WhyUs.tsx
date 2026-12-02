@@ -12,22 +12,41 @@ const ICONS: ComponentType<SVGProps<SVGSVGElement>>[] = [ClockIcon, LashIcon, Gl
 
 /**
  * Hình học cụm ảnh bên phải (theo ảnh mẫu người dùng gửi). Đơn vị: nửa đường chéo ô nhỏ = 1, khe 0.08.
- * Ô nhỏ: trên (0,−1.08) · trái (−1.08,0) · dưới (0,1.08). Ô lớn: tâm (2.79,0), nửa chéo 2.6 — bị mép phải cắt
- * gần tâm nên trông như tam giác. Khung: x ∈ [−2.15, 2.99], y ∈ [−2.2, 2.2] → 5.14 × 4.4.
+ * Ô nhỏ: trên (0,−1.08) · trái (−1.08,0) · dưới (0,1.08). Ô lớn: tâm (2.79,0), nửa chéo 2.6 — đỉnh trái ở x = 0.19.
+ * Khung: x ∈ [−2.15, 2.3], y ∈ [−2.2, 2.2] → 4.45 × 4.4. Mép phải x = 2.3 cắt hai cạnh chéo của ô lớn tại y = ±2.11
+ * (vẫn trong khung) → ô lớn thành hình mũi tên trọn vẹn, không bị mép trên/dưới cắt ngang.
  */
 const SMALL = [
-  { left: '22.37%', top: '2.73%' },
-  { left: '1.36%', top: '27.27%' },
-  { left: '22.37%', top: '51.82%' },
-].map((p) => ({ ...p, width: '38.91%', height: '45.45%' }))
-const BIG: CSSProperties = { left: '45.53%', top: '-9.09%', width: '101.17%', height: '118.18%' }
+  { left: '25.84%', top: '2.73%' },
+  { left: '1.57%', top: '27.27%' },
+  { left: '25.84%', top: '51.82%' },
+].map((p) => ({ ...p, width: '44.94%', height: '45.45%' }))
+const BIG: CSSProperties = { left: '52.58%', top: '-9.09%', width: '116.85%', height: '118.18%' }
+/**
+ * Ô lớn chỉ lộ phần tam giác x ∈ [0.19, 2.3], y ∈ [−2.11, 2.11] → ảnh chỉ phủ đúng hộp bao phần lộ ra (tính trên ô ảnh
+ * vuông 5.2 × 5.2 đã xoay ngược), thêm ~1% tràn để không hở viền. Ảnh nguồn đã cắt sẵn tỉ lệ 1:2, chủ thể nằm phía đáy tam giác.
+ */
+const BIG_IMG: CSSProperties = { left: '7.2%', top: '8.4%', width: '42%', height: '83.2%' }
 
 /** Ô hình thoi bo góc: hình vuông xoay 45° trong hộp bao, ảnh xoay ngược lại để luôn đứng thẳng. */
-function Diamond({ src, alt, sizes, className = '', ...rest }: { src: string; alt: string; sizes: string; className?: string } & Record<`data-${string}`, string>) {
+function Diamond({
+  src,
+  alt,
+  sizes,
+  className = '',
+  imgBox,
+  ...rest
+}: { src: string; alt: string; sizes: string; className?: string; imgBox?: CSSProperties } & Record<`data-${string}`, string>) {
   return (
     <div className={`absolute inset-[14.645%] rotate-45 overflow-hidden rounded-[1.5rem] bg-beige lg:rounded-[1.75rem] ${className}`} {...rest}>
       <div className="absolute inset-[-20.71%] -rotate-45">
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        {imgBox ? (
+          <div className="absolute" style={imgBox}>
+            <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+          </div>
+        ) : (
+          <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        )}
       </div>
     </div>
   )
@@ -90,9 +109,9 @@ export default function WhyUs() {
           data-reveal="right"
           className="lg:col-span-6 lg:-mr-[calc((100vw-min(100vw,90rem))/2+2rem)] xl:-mr-[calc((100vw-min(100vw,90rem))/2+3rem)] min-[150rem]:-mr-[calc((100vw-100rem)/2+3rem)]"
         >
-          <div className="relative aspect-[5.14/4.4] w-full overflow-hidden">
+          <div className="relative aspect-[4.45/4.4] w-full overflow-hidden">
             <div className="absolute" style={BIG}>
-              <Diamond src={w.image.src} alt={w.image.alt} sizes="(min-width: 1024px) 40vw, 90vw" className="lg:rounded-[2.5rem]" />
+              <Diamond src={w.image.src} alt={w.image.alt} sizes="(min-width: 1024px) 26vw, 50vw" imgBox={BIG_IMG} className="lg:rounded-[2.5rem]" />
             </div>
             {w.items.map((it, i) => (
               <div key={it.no} className="absolute" style={SMALL[i]}>

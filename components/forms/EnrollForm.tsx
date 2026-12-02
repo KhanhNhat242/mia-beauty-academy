@@ -5,7 +5,7 @@ import { Alert, Button, Form, Input, Radio, Select } from 'antd'
 import { submitEnroll } from '@/app/actions/forms'
 import { courseOptions, languageOptions, levelOptions } from '@/lib/site-config'
 import { messages, NOTE_MAX, STUDY_TIME_MAX } from '@/lib/validation'
-import { formNote, rules, SuccessPanel, usePrefill } from './formShared'
+import { ConsentField, rules, SuccessPanel, usePrefill } from './formShared'
 
 type Values = {
   name: string
@@ -15,6 +15,7 @@ type Values = {
   language?: string
   studyTime?: string
   note?: string
+  consent?: boolean
 }
 
 export default function EnrollForm({ successMessage }: { successMessage: string }) {
@@ -77,7 +78,7 @@ export default function EnrollForm({ successMessage }: { successMessage: string 
         {/* Radio tròn để nhãn dài không tràn trên mobile */}
         <Radio.Group
           className="flex flex-col gap-2.5 sm:flex-row sm:gap-8"
-          options={levelOptions.map((l) => ({ value: l, label: l === levelOptions[1] ? 'Đã có nghề, muốn nâng cao' : l }))}
+          options={levelOptions.map((l) => ({ value: l, label: l }))}
         />
       </Form.Item>
 
@@ -94,10 +95,11 @@ export default function EnrollForm({ successMessage }: { successMessage: string 
         <Input.TextArea rows={3} maxLength={NOTE_MAX} showCount placeholder="Kinh nghiệm hiện có, mong muốn sau khóa học..." />
       </Form.Item>
 
+      <ConsentField purpose="liên hệ tư vấn khóa học" />
+
       {error && <Alert type="error" title={error} showIcon className="mb-5" />}
 
-      <div className="flex flex-col-reverse gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[0.8125rem] leading-relaxed text-espresso/75">{formNote}</p>
+      <div className="flex pt-1 sm:justify-end">
         <Button htmlType="submit" size="large" shape="round" loading={loading} className="h-13 border-olive-deep px-8 font-medium text-olive-deep hover:bg-olive-deep hover:text-white">
           Đăng ký tư vấn
         </Button>
